@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 const SPREAD_TITLES = [
-  { en: "Closed", vi: "Đóng bìa", subEn: "CLICK BOOK TO OPEN", subVi: "NHẤN SÁCH ĐỂ MỞ" },
+  { en: "Closed", vi: "Đóng bìa", subEn: "DRAG OR CLICK BOOK TO OPEN", subVi: "KÉO HOẶC NHẤN SÁCH ĐỂ MỞ" },
   { en: "Title page", vi: "Trang tựa", subEn: "01 / 05", subVi: "01 / 05" },
   { en: "System map · Plate", vi: "Sơ đồ hệ thống", subEn: "02 / 05", subVi: "02 / 05" },
   { en: "Architecture · Notes", vi: "Kiến trúc & Điểm nhấn", subEn: "03 / 05", subVi: "03 / 05" },
@@ -25,26 +25,29 @@ const SPREAD_TITLES = [
 ];
 
 export function SelectedProjects() {
-  const { locale, playUiSound, modalProject, openProjectModal, closeProjectModal } = usePortfolio();
+  const { locale, theme, playUiSound, modalProject, openProjectModal, closeProjectModal } = usePortfolio();
   const isVi = locale === "vi";
+  const isDark = theme === "dark";
 
   const [activeBookIdx, setActiveBookIdx] = useState<number>(0);
   const [isInspectMode, setIsInspectMode] = useState<boolean>(false);
-  const [spreadIndex, setSpreadIndex] = useState<number>(0); // 0 = Closed, 1..5 = Open spreads
+  const [spreadIndex, setSpreadIndex] = useState<number>(0);
   const [isSectionFocused, setIsSectionFocused] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   const activeEntry = PROJECT_BOOKS[activeBookIdx];
   const { project, edition } = activeEntry;
-  const isLightBackdrop = edition.isLightBackdrop;
 
-  const textPrimary = isLightBackdrop ? "text-[#141812]" : "text-[#f8fafc]";
-  const textSecondary = isLightBackdrop ? "text-[#141812]/75" : "text-white/75";
-  const textMuted = isLightBackdrop ? "text-[#141812]/55" : "text-white/50";
-  const borderHairline = isLightBackdrop ? "border-[#141812]/20" : "border-white/15";
-  const pillControl = isLightBackdrop
-    ? "border-[#141812]/25 text-[#141812] hover:bg-[#141812] hover:text-[#dde64e]"
-    : "border-white/25 text-white hover:bg-white hover:text-slate-950";
+  const activeStageBg = isDark ? edition.stageBgDark : edition.stageBgLight;
+  const activeStageGlow = isDark ? edition.stageGlowDark : edition.stageGlowLight;
+
+  const textPrimary = isDark ? "text-[#f8fafc]" : "text-[#0f172a]";
+  const textSecondary = isDark ? "text-white/75" : "text-slate-700";
+  const textMuted = isDark ? "text-white/50" : "text-slate-500";
+  const borderHairline = isDark ? "border-white/15" : "border-slate-900/12";
+  const pillControl = isDark
+    ? "border-white/25 text-white hover:bg-white hover:text-slate-950"
+    : "border-slate-900/20 text-slate-900 bg-white/70 hover:bg-slate-900 hover:text-white shadow-xs";
 
   const prevBook = useCallback(() => {
     playUiSound("switch");
@@ -125,28 +128,28 @@ export function SelectedProjects() {
       onMouseEnter={() => setIsSectionFocused(true)}
       onMouseLeave={() => setIsSectionFocused(false)}
       className="relative w-full min-h-[760px] lg:min-h-screen flex flex-col justify-between overflow-x-clip overflow-y-hidden select-none transition-colors duration-700 ease-out"
-      style={{ backgroundColor: edition.stageBg }}
+      style={{ backgroundColor: activeStageBg }}
     >
-      {/* Dynamic Atmospheric Spotlight matching active book cover */}
+      {/* Dynamic Atmospheric Spotlight matching active book & theme */}
       <div
         className="absolute inset-0 pointer-events-none transition-all duration-700"
         style={{
-          background: `radial-gradient(ellipse 70% 58% at 50% 44%, ${edition.stageAccentGlow}, transparent 75%)`,
+          background: `radial-gradient(ellipse 70% 58% at 50% 44%, ${activeStageGlow}, transparent 75%)`,
         }}
       />
 
-      {/* Subtle diagonal soft studio light shaft */}
+      {/* Subtle diagonal studio light shaft */}
       <div
-        className="absolute -top-24 left-1/4 w-[60vw] h-[120vh] pointer-events-none opacity-25 rotate-[-18deg]"
+        className="absolute -top-24 left-1/4 w-[60vw] h-[120vh] pointer-events-none opacity-35 rotate-[-18deg]"
         style={{
-          background: isLightBackdrop
-            ? "linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)"
-            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
+          background: isDark
+            ? "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)"
+            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)",
         }}
       />
 
       {/* =====================================================================
-          TOP EDITORIAL BAR (Positioned clear of the floating header pill)
+          TOP EDITORIAL BAR (Clear of floating header pill)
           ===================================================================== */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pt-22 sm:pt-24 lg:pt-20 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -181,7 +184,7 @@ export function SelectedProjects() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="w-full flex flex-col items-center justify-center my-auto"
             >
-              {/* Drag-enabled shelf stage (touchAction pan-y preserves vertical scroll!) */}
+              {/* Drag-enabled shelf stage (touchAction pan-y preserves vertical page scroll) */}
               <motion.div
                 className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] flex items-end justify-center cursor-grab active:cursor-grabbing"
                 style={{ perspective: "1500px", touchAction: "pan-y" }}
@@ -205,7 +208,6 @@ export function SelectedProjects() {
                     const isActive = diff === 0;
                     const isAdjacent = Math.abs(diff) === 1;
 
-                    // Responsive horizontal offsets
                     const xOffsetPercent = diff * 116;
                     const rotateY = diff === 0 ? 0 : diff < 0 ? 12 : -12;
                     const scale = isActive ? 1.13 : isAdjacent ? 0.92 : 0.82;
@@ -249,7 +251,7 @@ export function SelectedProjects() {
                         <div
                           className="absolute -bottom-2.5 inset-x-2 h-4 rounded-full blur-md pointer-events-none transition-opacity"
                           style={{
-                            background: isActive ? "rgba(0,0,0,0.65)" : "rgba(0,0,0,0.45)",
+                            background: isActive ? "rgba(0,0,0,0.5)" : "rgba(0,0,0,0.32)",
                           }}
                         />
 
@@ -265,8 +267,8 @@ export function SelectedProjects() {
                           style={{
                             backgroundColor: entryItem.edition.coverBg,
                             boxShadow: isActive
-                              ? "12px 16px 38px rgba(0,0,0,0.45), -3px 0 12px rgba(0,0,0,0.28)"
-                              : "6px 10px 24px rgba(0,0,0,0.32)",
+                              ? "12px 16px 38px rgba(0,0,0,0.38), -3px 0 12px rgba(0,0,0,0.2)"
+                              : "6px 10px 24px rgba(0,0,0,0.26)",
                           }}
                         >
                           {/* Subtle right-side page thickness accent */}
@@ -284,28 +286,30 @@ export function SelectedProjects() {
                   })}
                 </div>
 
-                {/* Sculpted Dark Wooden / Obsidian Architectural Shelf Plank */}
+                {/* Sculpted Architectural Shelf Plank adapting smoothly to Light/Dark Mode */}
                 <div className="absolute bottom-0 inset-x-[-8vw] h-[28px] sm:h-[32px] pointer-events-none z-25">
-                  {/* Top bevel sheen */}
                   <div
-                    className="h-[5px] w-full"
+                    className="h-[5px] w-full transition-colors duration-700"
                     style={{
-                      background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(45,35,30,0.95))",
+                      background: isDark
+                        ? "linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(45,35,30,0.95))"
+                        : "linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(203,213,225,0.95))",
                     }}
                   />
-                  {/* Main shelf face */}
                   <div
-                    className="h-[18px] sm:h-[22px] w-full"
+                    className="h-[18px] sm:h-[22px] w-full transition-colors duration-700"
                     style={{
-                      background: "linear-gradient(to bottom, #2c2421, #191412)",
+                      background: isDark
+                        ? "linear-gradient(to bottom, #2c2421, #191412)"
+                        : "linear-gradient(to bottom, #e2e8f0, #cbd5e1)",
                     }}
                   />
-                  {/* Shelf bottom shadow */}
                   <div
-                    className="h-10 w-full"
+                    className="h-10 w-full transition-colors duration-700"
                     style={{
-                      background: "linear-gradient(to bottom, rgba(0,0,0,0.55), transparent)",
+                      background: isDark
+                        ? "linear-gradient(to bottom, rgba(0,0,0,0.55), transparent)"
+                        : "linear-gradient(to bottom, rgba(15,23,42,0.14), transparent)",
                     }}
                   />
                 </div>
@@ -354,8 +358,8 @@ export function SelectedProjects() {
                   </button>
                 </div>
 
-                {/* Serif Editorial Title */}
-                <h3 className={`font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-tight leading-[1.06] ${textPrimary}`}>
+                {/* Editorial Serif Title (Vietnamese-safe Lora font) */}
+                <h3 className={`font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.08] ${textPrimary}`}>
                   {project.title}
                 </h3>
 
@@ -403,7 +407,7 @@ export function SelectedProjects() {
                   </div>
                 </div>
 
-                {/* Page Turner Bar (`<` · Closed / Spread Name 01/05 · `>`) */}
+                {/* Page Turner Bar */}
                 <div className="flex items-center justify-between gap-4 pt-1">
                   <button
                     onClick={() => handleSetSpread(spreadIndex - 1)}
@@ -415,7 +419,7 @@ export function SelectedProjects() {
                   </button>
 
                   <div className="text-center">
-                    <div className={`font-serif text-base sm:text-lg ${textPrimary}`}>
+                    <div className={`font-editorial text-base sm:text-lg font-medium ${textPrimary}`}>
                       {isVi ? SPREAD_TITLES[spreadIndex].vi : SPREAD_TITLES[spreadIndex].en}
                     </div>
                     <div className={`font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase mt-0.5 ${textMuted}`}>
@@ -433,7 +437,7 @@ export function SelectedProjects() {
                   </button>
                 </div>
 
-                {/* Deep Dive Action Pills (Preserve Full Case Study & GitHub Links) */}
+                {/* Deep Dive Action Pills */}
                 <div className={`pt-3 border-t flex flex-wrap items-center justify-between gap-3 ${borderHairline}`}>
                   <button
                     onClick={() => {
@@ -470,7 +474,7 @@ export function SelectedProjects() {
       </div>
 
       {/* =====================================================================
-          BOTTOM BOOKSHELF BAR (SHOWN IN SHELF MODE)
+          BOTTOM BOOKSHELF BAR
           ===================================================================== */}
       {!isInspectMode ? (
         <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-8 sm:pb-10 pt-2">
@@ -481,7 +485,7 @@ export function SelectedProjects() {
                 <span className={`font-mono text-xs sm:text-sm font-semibold ${textMuted}`}>
                   0{activeBookIdx + 1} / 0{PROJECT_BOOKS.length}
                 </span>
-                <h2 className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight ${textPrimary}`}>
+                <h2 className={`font-editorial text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight ${textPrimary}`}>
                   {project.title}
                 </h2>
               </div>
@@ -531,19 +535,19 @@ export function SelectedProjects() {
                       aria-label={`Select ${b.project.title}`}
                       className={`h-[2.5px] rounded-full transition-all duration-300 cursor-pointer ${
                         active
-                          ? isLightBackdrop
-                            ? "w-7 bg-[#141812]"
-                            : "w-7 bg-white"
-                          : isLightBackdrop
-                            ? "w-3.5 bg-[#141812]/30 hover:bg-[#141812]/60"
-                            : "w-3.5 bg-white/30 hover:bg-white/60"
+                          ? isDark
+                            ? "w-7 bg-white"
+                            : "w-7 bg-slate-900"
+                          : isDark
+                            ? "w-3.5 bg-white/30 hover:bg-white/60"
+                            : "w-3.5 bg-slate-900/25 hover:bg-slate-900/55"
                       }`}
                     />
                   );
                 })}
               </div>
               <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase ${textMuted}`}>
-                DRAG · ARROWS · SELECT
+                {isVi ? "KÉO · PHÍM MŨI TÊN · CHỌN" : "DRAG · ARROWS · SELECT"}
               </div>
             </div>
           </div>
@@ -551,12 +555,12 @@ export function SelectedProjects() {
       ) : (
         <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-6 flex justify-center lg:justify-end">
           <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase ${textMuted}`}>
-            {isVi ? "NHẤN TRANG ĐỂ LẬT · ESC ĐỂ QUAY LẠI KỆ SÁCH" : "CLICK PAGES TO TURN · ESC TO RETURN TO SHELF"}
+            {isVi ? "KÉO HOẶC NHẤN TRANG ĐỂ LẬT · ESC ĐỂ QUAY LẠI KỆ SÁCH" : "DRAG OR CLICK PAGES TO TURN · ESC TO RETURN TO SHELF"}
           </div>
         </div>
       )}
 
-      {/* Existing Full Interactive Case Study Modal (Accessible inside Book Colophon or Details) */}
+      {/* Existing Full Interactive Case Study Modal */}
       {modalProject && <ProjectModal project={modalProject} onClose={closeProjectModal} />}
     </section>
   );

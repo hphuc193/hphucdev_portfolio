@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Syne } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Syne, Lora } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/context/PortfolioContext";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -23,6 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
 const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const lora = Lora({
+  variable: "--font-serif-vn",
+  subsets: ["latin", "vietnamese"],
   display: "swap",
 });
 
@@ -79,7 +85,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${syne.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${syne.variable} ${lora.variable} h-full antialiased`}
     >
       <head>
         {/* Anti-flicker inline script for instant theme application */}

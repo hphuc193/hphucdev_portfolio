@@ -214,3 +214,8 @@ body {
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease-out;
 }
 
+/* Vietnamese-safe Editorial Serif Font for 3D Books & Literary Headings */
+.font-editorial {
+  font-family: var(--font-serif-vn), var(--font-inter), ui-serif, Georgia, serif;
+}
+

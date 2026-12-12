@@ -4,14 +4,16 @@ export interface BookEditionStyle {
   volumeRoman: string;
   discipline: { en: string; vi: string };
   paletteLabel: string;
-  stageBg: string;
-  stageAccentGlow: string;
-  isLightBackdrop: boolean;
+  stageBgLight: string;
+  stageGlowLight: string;
+  stageBgDark: string;
+  stageGlowDark: string;
   coverBg: string;
   spineBg: string;
   foilColor: string;
   foilSecondary: string;
   ribbonColor: string;
+  coverImage?: string;
   bindingDesc: { en: string; vi: string };
   formatDesc: { en: string; vi: string };
   motifTitle: { en: string; vi: string };
@@ -31,14 +33,16 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "ĐỊA KHÔNG GIAN & AI THỜI GIAN THỰC",
     },
     paletteLabel: "ULTRAMARINE · BONE · COPPER",
-    stageBg: "#181d2c",
-    stageAccentGlow: "rgba(56, 189, 248, 0.22)",
-    isLightBackdrop: false,
-    coverBg: "#1e325c",
-    spineBg: "#142240",
+    stageBgLight: "#eaf0fb",
+    stageGlowLight: "rgba(30, 64, 175, 0.14)",
+    stageBgDark: "#121a2d",
+    stageGlowDark: "rgba(56, 189, 248, 0.24)",
+    coverBg: "#1b305c",
+    spineBg: "#122142",
     foilColor: "#f3ede2",
     foilSecondary: "#d49a6a",
     ribbonColor: "#d49a6a",
+    coverImage: "/images/projects/flood-warning-nbg.png",
     bindingDesc: {
       en: "Ultramarine cloth · bone & copper foil",
       vi: "Vải xanh thẫm · ép kim trắng ngà & đồng",
@@ -48,8 +52,8 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "Đồ án Tốt nghiệp · Flutter + PostGIS",
     },
     motifTitle: {
-      en: "Stepped floodplains & telemetry contours",
-      vi: "Địa tầng ngập lụt & đường đồng mức trạm đo",
+      en: "Real-time flood telemetry & AI forecasts",
+      vi: "Quan trắc ngập lụt & dự báo AI thời gian thực",
     },
     artworkType: "contour-blocks",
   },
@@ -60,14 +64,16 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "ANDROID MEDIA3 & TỔNG HỢP VIDEO AI",
     },
     paletteLabel: "BURNT ORANGE · CREAM · BURGUNDY",
-    stageBg: "#7f2718",
-    stageAccentGlow: "rgba(251, 146, 60, 0.24)",
-    isLightBackdrop: false,
-    coverBg: "#de5a2c",
-    spineBg: "#b13f19",
+    stageBgLight: "#faeee9",
+    stageGlowLight: "rgba(222, 90, 44, 0.14)",
+    stageBgDark: "#4a170e",
+    stageGlowDark: "rgba(251, 146, 60, 0.24)",
+    coverBg: "#d8572a",
+    spineBg: "#a83c17",
     foilColor: "#fcebd5",
     foilSecondary: "#fbbf24",
     ribbonColor: "#fde68a",
+    coverImage: "/images/projects/video-studio-nbg.png",
     bindingDesc: {
       en: "Terracotta cloth · warm cream foil",
       vi: "Vải cam đất · ép kim kem ấm",
@@ -77,8 +83,8 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "Android Kotlin · FastAPI Bất đồng bộ",
     },
     motifTitle: {
-      en: "Harmonic motion waves & keyframe ripples",
-      vi: "Sóng chuyển động & gợn khung hình AI",
+      en: "Generative AI video queue & Media3 studio",
+      vi: "Hàng đợi sinh video AI & studio Media3",
     },
     artworkType: "waveform",
   },
@@ -89,14 +95,16 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "DI ĐỘNG ĐA NỀN TẢNG & THANH TOÁN",
     },
     paletteLabel: "CITRON · INK · OFF-WHITE",
-    stageBg: "#d4dc53",
-    stageAccentGlow: "rgba(15, 23, 42, 0.10)",
-    isLightBackdrop: true,
-    coverBg: "#dde64e",
-    spineBg: "#bcc635",
+    stageBgLight: "#f4f6da",
+    stageGlowLight: "rgba(180, 198, 42, 0.22)",
+    stageBgDark: "#1d220b",
+    stageGlowDark: "rgba(212, 224, 72, 0.20)",
+    coverBg: "#dce54d",
+    spineBg: "#b8c232",
     foilColor: "#141812",
     foilSecondary: "#365314",
     ribbonColor: "#18181b",
+    coverImage: "/images/projects/cinema-ticket-nbg.png",
     bindingDesc: {
       en: "Citron linen · matte carbon ink foil",
       vi: "Vải vàng chanh · dập chìm mực đen",
@@ -106,8 +114,8 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "Flutter Provider · Cổng PayPal Sandbox",
     },
     motifTitle: {
-      en: "Cinema aperture & live seat vectors",
-      vi: "Khẩu độ rạp chiếu & vector ghế ngồi",
+      en: "Live theater booking & PayPal ticket flow",
+      vi: "Đặt ghế rạp phim & thanh toán PayPal",
     },
     artworkType: "aperture",
   },
@@ -118,14 +126,16 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "HỆ THỐNG ĐA NỀN TẢNG IOS · WEB · .NET",
     },
     paletteLabel: "COBALT · SKY · SILVER",
-    stageBg: "#1b339e",
-    stageAccentGlow: "rgba(96, 165, 250, 0.28)",
-    isLightBackdrop: false,
-    coverBg: "#2447c8",
-    spineBg: "#18308f",
-    foilColor: "#e6f0ff",
+    stageBgLight: "#e8f0fc",
+    stageGlowLight: "rgba(37, 99, 235, 0.16)",
+    stageBgDark: "#10216b",
+    stageGlowDark: "rgba(96, 165, 250, 0.28)",
+    coverBg: "#2244c2",
+    spineBg: "#162d8a",
+    foilColor: "#eef4ff",
     foilSecondary: "#7dd3fc",
     ribbonColor: "#cbd5e1",
+    coverImage: "/images/projects/homeservice-nbg.png",
     bindingDesc: {
       en: "Cobalt cloth · cool-silver foil",
       vi: "Vải xanh cô-ban · ép kim bạc lạnh",
@@ -135,8 +145,8 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "SwiftUI iOS · React · .NET Core API",
     },
     motifTitle: {
-      en: "Suspended planes & synced service orbits",
-      vi: "Mặt phẳng lơ lửng & quỹ đạo đồng bộ",
+      en: "SwiftUI booking map & .NET service core",
+      vi: "Bản đồ đặt lịch SwiftUI & lõi .NET API",
     },
     artworkType: "spatial-orbits",
   },
@@ -147,14 +157,17 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
       vi: "THỊ GIÁC MÁY TÍNH & XỬ LÝ ẢNH",
     },
     paletteLabel: "VERMILION · IVORY · SLATE",
-    stageBg: "#5d6f79",
-    stageAccentGlow: "rgba(248, 113, 113, 0.22)",
-    isLightBackdrop: false,
+    stageBgLight: "#f1f4f7",
+    stageGlowLight: "rgba(227, 79, 61, 0.12)",
+    stageBgDark: "#18232b",
+    stageGlowDark: "rgba(248, 113, 113, 0.22)",
     coverBg: "#e34f3d",
     spineBg: "#b93727",
     foilColor: "#fff4f0",
     foilSecondary: "#1e293b",
     ribbonColor: "#f8fafc",
+    // No -nbg image available for X-Ray AI Prediction -> preserves geometric radiograph cover
+    coverImage: undefined,
     bindingDesc: {
       en: "Vermilion cloth · ivory & slate foil",
       vi: "Vải đỏ son · ép kim ngà & xám đá",

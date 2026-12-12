@@ -1,11 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import { ProjectBookEntry } from "./bookData";
 import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 
 /* ============================================================================
-   BESPOKE GEOMETRIC FOIL COVER ARTWORK (MATCHING EDITORIAL BOOK COVERS)
+   CLOTHBOUND BOOK COVER ARTWORK
+   - Uses transparent cutout project UI mockups (*-nbg.png) with subtle
+     editorial crosshairs when available (matching reference photo).
+   - Preserves geometric radiograph vector cover for X-Ray AI Prediction.
    ============================================================================ */
 export function BookCoverArtwork({
   entry,
@@ -15,9 +18,11 @@ export function BookCoverArtwork({
   compact?: boolean;
 }) {
   const { project, edition } = entry;
+  const volNum = edition.volumeRoman.replace("VOLUME ", "0");
+  const startDate = project.period.split("–")[0].trim();
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-5 select-none overflow-hidden">
+    <div className="relative w-full h-full flex flex-col justify-between p-3.5 sm:p-5 select-none overflow-hidden">
       {/* Subtle woven cloth texture overlay */}
       <div
         className="absolute inset-0 opacity-[0.18] pointer-events-none mix-blend-overlay"
@@ -29,88 +34,66 @@ export function BookCoverArtwork({
 
       {/* Left vertical spine crease groove */}
       <div
-        className="absolute inset-y-0 left-2.5 w-[2px] opacity-35 pointer-events-none"
+        className="absolute inset-y-0 left-2 sm:left-2.5 w-[2px] opacity-35 pointer-events-none"
         style={{ background: "linear-gradient(to right, rgba(0,0,0,0.45), rgba(255,255,255,0.35))" }}
       />
 
       {/* Top Edition Header */}
       <div className="relative z-10 flex items-center justify-between pl-2">
         <span
-          className="font-mono text-[7px] sm:text-[8.5px] tracking-[0.22em] uppercase opacity-75"
+          className="font-mono text-[6.5px] sm:text-[8.5px] tracking-[0.2em] uppercase opacity-80"
           style={{ color: edition.foilColor }}
         >
-          WORKING VOLUMES · {edition.volumeRoman.replace("VOLUME ", "0")}
+          WORKING VOLUMES · {volNum}
         </span>
         <span
-          className="font-mono text-[7px] sm:text-[8px] tracking-[0.14em] opacity-60"
+          className="font-mono text-[6.5px] sm:text-[8px] tracking-[0.14em] opacity-70"
           style={{ color: edition.foilColor }}
         >
-          {project.period.split("–")[0].trim()}
+          {startDate}
         </span>
       </div>
 
-      {/* Central Geometric Foil Emblem */}
-      <div className="relative z-10 flex-1 flex items-center justify-center pl-2 my-1">
-        {edition.artworkType === "contour-blocks" && (
-          <svg viewBox="0 0 200 230" className="w-[82%] h-[82%]" fill="none" aria-hidden>
-            <line x1="100" y1="0" x2="100" y2="230" stroke={edition.foilSecondary} strokeWidth="0.9" strokeDasharray="3 3" opacity="0.7" />
-            <line x1="10" y1="115" x2="190" y2="115" stroke={edition.foilSecondary} strokeWidth="0.9" strokeDasharray="3 3" opacity="0.7" />
-            <rect x="40" y="38" width="120" height="154" rx="4" fill={edition.foilColor} />
-            <rect x="56" y="54" width="88" height="122" rx="3" fill={edition.coverBg} stroke={edition.foilSecondary} strokeWidth="1" />
-            <rect x="70" y="68" width="60" height="94" rx="2" fill={edition.foilColor} opacity="0.92" />
-            <rect x="82" y="82" width="36" height="66" rx="2" fill={edition.spineBg} />
-            <rect x="91" y="96" width="18" height="38" rx="1.5" fill={edition.foilSecondary} opacity="0.9" />
-            <circle cx="100" cy="115" r="4" fill={edition.foilColor} />
-          </svg>
-        )}
-
-        {edition.artworkType === "waveform" && (
-          <svg viewBox="0 0 200 230" className="w-[84%] h-[84%]" fill="none" aria-hidden>
-            {[74, 62, 50, 38, 26, 15].map((r, i) => (
-              <path
-                key={r}
-                d={`M ${100 - r} ${95 - r * 0.4} C ${100 - r * 0.6} ${95 - r * 1.05}, ${100 + r * 0.6} ${95 - r * 1.05}, ${100 + r} ${95 - r * 0.3} C ${100 + r * 1.05} ${95 + r * 0.55}, ${100 + r * 0.45} ${95 + r * 0.85}, 100 ${155 + i * 7} C ${100 - r * 0.45} ${95 + r * 0.85}, ${100 - r * 1.05} ${95 + r * 0.55}, ${100 - r} ${95 - r * 0.4} Z`}
+      {/* Central Stage: Transparent Cutout Device Mockup OR Geometric Radiograph */}
+      <div className="relative z-10 flex-1 flex items-center justify-center pl-1.5 my-1">
+        {edition.coverImage ? (
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Subtle dashed orthogonal crosshairs matching the cover reference */}
+            <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full pointer-events-none" fill="none" aria-hidden>
+              <line
+                x1="100"
+                y1="6"
+                x2="100"
+                y2="194"
                 stroke={edition.foilColor}
-                strokeWidth={i === 0 ? "1.6" : "1.1"}
-                fill={i % 2 === 0 ? edition.foilColor : "none"}
-                fillOpacity={i % 2 === 0 ? 0.14 : 0}
-                opacity={0.95 - i * 0.08}
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                opacity="0.38"
               />
-            ))}
-            <circle cx="100" cy="96" r="8" fill={edition.foilColor} />
-            <polygon points="97,91 106,96 97,101" fill={edition.coverBg} />
-          </svg>
-        )}
+              <line
+                x1="12"
+                y1="100"
+                x2="188"
+                y2="100"
+                stroke={edition.foilColor}
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                opacity="0.38"
+              />
+            </svg>
 
-        {edition.artworkType === "aperture" && (
-          <svg viewBox="0 0 200 230" className="w-[86%] h-[86%]" fill="none" aria-hidden>
-            <line x1="28" y1="204" x2="156" y2="76" stroke={edition.foilColor} strokeWidth="1.2" opacity="0.45" />
-            <line x1="20" y1="186" x2="132" y2="74" stroke={edition.foilColor} strokeWidth="1.8" opacity="0.65" />
-            <polygon points="74,56 144,126 106,132 124,174 108,181 90,139 64,162" fill={edition.foilColor} />
-            <circle cx="136" cy="64" r="16" stroke={edition.foilColor} strokeWidth="1.5" strokeDasharray="3 3" />
-            <circle cx="136" cy="64" r="5" fill={edition.foilColor} />
-          </svg>
-        )}
-
-        {edition.artworkType === "spatial-orbits" && (
-          <svg viewBox="0 0 200 230" className="w-[88%] h-[88%]" fill="none" aria-hidden>
-            <line x1="100" y1="8" x2="100" y2="222" stroke={edition.foilColor} strokeWidth="0.9" strokeDasharray="2 4" opacity="0.65" />
-            {/* Three floating isometric spatial planes */}
-            <polygon points="48,54 148,40 162,72 62,86" fill={edition.foilColor} fillOpacity="0.92" />
-            <ellipse cx="105" cy="63" rx="22" ry="9" fill={edition.coverBg} />
-            <polygon points="38,104 144,88 160,124 54,140" fill={edition.foilColor} fillOpacity="0.95" />
-            <ellipse cx="99" cy="114" rx="24" ry="10" fill={edition.coverBg} />
-            <polygon points="52,162 150,152 164,184 66,194" fill={edition.foilColor} fillOpacity="0.88" />
-            <ellipse cx="108" cy="173" rx="20" ry="8" fill={edition.coverBg} />
-            {/* Orbiting rings & spheres */}
-            <ellipse cx="100" cy="116" rx="76" ry="30" transform="rotate(-14 100 116)" stroke={edition.foilColor} strokeWidth="1.4" opacity="0.9" />
-            <circle cx="100" cy="24" r="5" fill={edition.foilColor} />
-            <circle cx="99" cy="112" r="7" fill={edition.foilColor} />
-            <circle cx="100" cy="208" r="5.5" fill={edition.foilColor} />
-          </svg>
-        )}
-
-        {edition.artworkType === "radiograph" && (
+            {/* Transparent Cutout Device Cluster */}
+            <img
+              src={edition.coverImage}
+              alt={project.title}
+              draggable={false}
+              className="relative z-10 w-[96%] max-h-[92%] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)] pointer-events-none"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          /* Keep geometric Radiograph cover intact for X-Ray AI Prediction */
           <svg viewBox="0 0 200 230" className="w-[84%] h-[84%]" fill="none" aria-hidden>
             <line x1="100" y1="20" x2="100" y2="210" stroke={edition.foilColor} strokeWidth="0.8" opacity="0.4" />
             <line x1="20" y1="115" x2="180" y2="115" stroke={edition.foilColor} strokeWidth="0.8" opacity="0.4" />
@@ -123,18 +106,18 @@ export function BookCoverArtwork({
         )}
       </div>
 
-      {/* Bottom Book Title & Subtitle */}
+      {/* Bottom Book Title & Subtitle (Vietnamese-safe Editorial Font) */}
       <div className="relative z-10 pl-2">
         <div
-          className={`font-serif font-medium tracking-tight leading-[1.08] ${
-            compact ? "text-sm sm:text-base" : "text-lg sm:text-xl"
+          className={`font-editorial font-semibold tracking-tight leading-[1.1] ${
+            compact ? "text-[13px] sm:text-[15px]" : "text-base sm:text-lg"
           }`}
           style={{ color: edition.foilColor }}
         >
           {project.title}
         </div>
         <div
-          className="font-mono text-[6.5px] sm:text-[7.5px] tracking-[0.18em] uppercase opacity-75 mt-1 truncate"
+          className="font-mono text-[6px] sm:text-[7.5px] tracking-[0.16em] uppercase opacity-75 mt-1 truncate"
           style={{ color: edition.foilColor }}
         >
           {project.category} · {project.techStack.slice(0, 2).join(" / ")}
@@ -145,7 +128,7 @@ export function BookCoverArtwork({
 }
 
 /* ============================================================================
-   INTERACTIVE 3D ARCHITECTURE DIAGRAMS INSIDE SPREAD 2 (SYSTEM MAP)
+   ARCHITECTURE & STACK VECTOR PLATES INSIDE OPEN SPREADS
    ============================================================================ */
 function PlateArchitectureSvg({ projectId }: { projectId: string }) {
   const stroke = "#1e3a8a";
@@ -189,9 +172,6 @@ function PlateArchitectureSvg({ projectId }: { projectId: string }) {
   );
 }
 
-/* ============================================================================
-   CONCENTRIC MATRIX DIAGRAM FOR SPREAD 4 (PROOF & STACK MATRIX)
-   ============================================================================ */
 function PolarMatrixSvg({ stack }: { stack: string[] }) {
   return (
     <svg viewBox="0 0 220 220" className="w-full max-w-[175px] mx-auto" fill="none">
@@ -235,7 +215,8 @@ function PolarMatrixSvg({ stack }: { stack: string[] }) {
 }
 
 /* ============================================================================
-   MAIN 3D OPENABLE HARDCOVER BOOK STAGE (USED IN FOCUSED INSPECTION MODE)
+   MAIN 3D OPENABLE HARDCOVER BOOK STAGE
+   - Supports BOTH clicking pages AND press-hold-dragging left/right to flip!
    ============================================================================ */
 export function InteractiveOpenBook3D({
   entry,
@@ -254,7 +235,60 @@ export function InteractiveOpenBook3D({
   const isClosed = spreadIndex === 0;
   const isVi = locale === "vi";
 
-  // Helper to determine Z-index and flip state for leaves 1..4 with zero Z-fighting
+  // Press-hold-drag horizontal page flip state (mouse & touch)
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+  const justDraggedRef = useRef<boolean>(false);
+  const [dragOffsetDeg, setDragOffsetDeg] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    dragStartRef.current = { x: e.clientX, y: e.clientY };
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      const clampedDeg = Math.max(-10, Math.min(10, dx * 0.08));
+      setDragOffsetDeg(clampedDeg);
+    }
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    dragStartRef.current = null;
+    setIsDragging(false);
+    setDragOffsetDeg(0);
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    if (Math.abs(dx) >= 34) {
+      justDraggedRef.current = true;
+      setTimeout(() => {
+        justDraggedRef.current = false;
+      }, 150);
+
+      // Drag left (dx < 0) = flip forward to next page; Drag right (dx > 0) = flip backward
+      if (dx < 0) {
+        onSetSpread(spreadIndex + 1);
+      } else {
+        onSetSpread(spreadIndex - 1);
+      }
+    }
+  };
+
+  const guardedClick = (targetSpread: number) => {
+    if (justDraggedRef.current) return;
+    onSetSpread(targetSpread);
+  };
+
   const getLeafStyle = (leafNum: number): React.CSSProperties => {
     const flipped = spreadIndex >= leafNum + 1;
     const zPos = flipped ? 10 + leafNum : 20 - leafNum;
@@ -271,8 +305,14 @@ export function InteractiveOpenBook3D({
 
   return (
     <div
-      className="relative flex items-center justify-center w-full h-[270px] sm:h-[420px] lg:h-[520px] select-none overflow-visible"
-      style={{ perspective: "1800px" }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
+      className={`relative flex items-center justify-center w-full h-[270px] sm:h-[420px] lg:h-[520px] select-none overflow-visible ${
+        isDragging ? "cursor-grabbing" : "cursor-grab"
+      }`}
+      style={{ perspective: "1800px", touchAction: "pan-y" }}
     >
       {/* Dynamic floor contact shadow */}
       <div
@@ -280,18 +320,19 @@ export function InteractiveOpenBook3D({
         style={{
           width: isClosed ? "190px" : "min(86vw, 480px)",
           height: "32px",
-          background: "rgba(5, 10, 25, 0.52)",
+          background: "rgba(5, 10, 25, 0.42)",
         }}
       />
 
       {/* Spine-anchored 3D Book Assembly */}
       <div
-        className="relative w-[156px] h-[228px] sm:w-[250px] sm:h-[360px] md:w-[285px] md:h-[410px] lg:w-[300px] lg:h-[432px] transition-transform duration-700 ease-out"
+        className="relative w-[156px] h-[228px] sm:w-[250px] sm:h-[360px] md:w-[285px] md:h-[410px] lg:w-[300px] lg:h-[432px]"
         style={{
           transformStyle: "preserve-3d",
+          transition: isDragging ? "transform 0.08s linear" : "transform 0.7s ease-out",
           transform: isClosed
-            ? "translateX(0px) rotateY(-18deg) rotateX(4deg)"
-            : "translateX(50%) rotateY(-5deg) rotateX(2deg)",
+            ? `translateX(0px) rotateY(${-18 + dragOffsetDeg}deg) rotateX(4deg)`
+            : `translateX(50%) rotateY(${-5 + dragOffsetDeg}deg) rotateX(2deg)`,
         }}
       >
         {/* 1. Bookmark Ribbon peeking out below the spine */}
@@ -303,7 +344,7 @@ export function InteractiveOpenBook3D({
           }}
         />
 
-        {/* 2. Hardcover Back Board (stays anchored on right under page block) */}
+        {/* 2. Hardcover Back Board */}
         <div
           className="absolute inset-0 rounded-r-lg rounded-l-xs shadow-2xl"
           style={{
@@ -325,7 +366,7 @@ export function InteractiveOpenBook3D({
 
         {/* 4. Fixed Back Cream Page (Visible on Right side at Spread 5: Colophon) */}
         <div
-          onClick={() => onSetSpread(4)}
+          onClick={() => guardedClick(4)}
           className={`absolute inset-y-2 left-1 right-2 rounded-r-md bg-[#f6f2e9] text-slate-800 shadow-inner p-3 sm:p-7 flex flex-col justify-between overflow-hidden cursor-pointer transition-opacity duration-300 ${
             spreadIndex >= 4 ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
@@ -337,7 +378,7 @@ export function InteractiveOpenBook3D({
           </div>
 
           <div className="text-center space-y-1.5 sm:space-y-3 my-auto">
-            <div className="font-serif text-xs sm:text-xl font-bold text-slate-900 leading-tight">
+            <div className="font-editorial text-xs sm:text-xl font-bold text-slate-900 leading-tight">
               {project.title}
             </div>
             <p className="hidden sm:block text-xs text-slate-600 leading-relaxed max-w-[210px] mx-auto">
@@ -378,14 +419,13 @@ export function InteractiveOpenBook3D({
           </div>
         </div>
 
-        {/* 5. LEAF 4: Front (Spread 4 Right: Tech & Proof Matrix) / Back (Spread 5 Left: Colophon Notes) */}
+        {/* 5. LEAF 4: Front (Spread 4 Right) / Back (Spread 5 Left) */}
         <div
           style={getLeafStyle(4)}
           className="absolute inset-y-2 left-1 right-2 rounded-r-md cursor-pointer"
         >
-          {/* Front Face -> Right page of Spread 4 */}
           <div
-            onClick={() => onSetSpread(5)}
+            onClick={() => guardedClick(5)}
             className="absolute inset-0 bg-[#f6f2e9] rounded-r-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-l border-slate-300/60"
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -408,9 +448,8 @@ export function InteractiveOpenBook3D({
             </div>
           </div>
 
-          {/* Back Face -> Left page of Spread 5 */}
           <div
-            onClick={() => onSetSpread(4)}
+            onClick={() => guardedClick(4)}
             className="absolute inset-0 bg-[#f1ece1] rounded-l-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-r border-slate-300/60"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
@@ -418,8 +457,8 @@ export function InteractiveOpenBook3D({
               {edition.formatDesc[locale]}
             </div>
             <div className="space-y-1.5 sm:space-y-2 text-[8.5px] sm:text-[11px] text-slate-600 leading-relaxed">
-              <div className="font-bold text-slate-800 font-serif text-xs sm:text-sm">
-                {isVi ? "Đánh giá & Quy cách" : "Specification Notes"}
+              <div className="font-bold text-slate-800 font-editorial text-xs sm:text-sm">
+                {isVi ? "Quy cách ấn phẩm" : "Specification Notes"}
               </div>
               <p className="line-clamp-2">{edition.bindingDesc[locale]}.</p>
               <p className="line-clamp-2">
@@ -431,14 +470,13 @@ export function InteractiveOpenBook3D({
           </div>
         </div>
 
-        {/* 6. LEAF 3: Front (Spread 3 Right: Ruled Engineering Notes) / Back (Spread 4 Left: Verification & Proof) */}
+        {/* 6. LEAF 3: Front (Spread 3 Right) / Back (Spread 4 Left) */}
         <div
           style={getLeafStyle(3)}
           className="absolute inset-y-2 left-1 right-2 rounded-r-md cursor-pointer"
         >
-          {/* Front Face -> Right page of Spread 3 */}
           <div
-            onClick={() => onSetSpread(4)}
+            onClick={() => guardedClick(4)}
             className="absolute inset-0 bg-[#f7f3ea] rounded-r-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-l border-slate-300/60"
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -450,7 +488,8 @@ export function InteractiveOpenBook3D({
             <div
               className="flex-1 my-1.5 sm:my-3 py-1 sm:py-2 flex flex-col justify-center space-y-1.5 sm:space-y-2.5 overflow-hidden"
               style={{
-                backgroundImage: "repeating-linear-gradient(to bottom, transparent, transparent 17px, rgba(148,163,184,0.3) 18px)",
+                backgroundImage:
+                  "repeating-linear-gradient(to bottom, transparent, transparent 17px, rgba(148,163,184,0.3) 18px)",
               }}
             >
               {project.highlights.slice(0, 3).map((h, i) => (
@@ -466,9 +505,8 @@ export function InteractiveOpenBook3D({
             </div>
           </div>
 
-          {/* Back Face -> Left page of Spread 4 */}
           <div
-            onClick={() => onSetSpread(3)}
+            onClick={() => guardedClick(3)}
             className="absolute inset-0 bg-[#f1ece1] rounded-l-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-r border-slate-300/60"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
@@ -476,7 +514,7 @@ export function InteractiveOpenBook3D({
               CHAPTER 03 · PROOF
             </div>
             <div className="space-y-1.5 sm:space-y-3 my-auto">
-              <div className="font-serif text-xs sm:text-xl text-slate-900">
+              <div className="font-editorial text-xs sm:text-xl text-slate-900 font-semibold">
                 {isVi ? "Kiểm chứng kỹ thuật" : "Spatial proof"}
               </div>
               {project.academicMetrics?.confirm ? (
@@ -502,14 +540,13 @@ export function InteractiveOpenBook3D({
           </div>
         </div>
 
-        {/* 7. LEAF 2: Front (Spread 2 Right: System Diagram Plate) / Back (Spread 3 Left: Problem & Solution) */}
+        {/* 7. LEAF 2: Front (Spread 2 Right) / Back (Spread 3 Left) */}
         <div
           style={getLeafStyle(2)}
           className="absolute inset-y-2 left-1 right-2 rounded-r-md cursor-pointer"
         >
-          {/* Front Face -> Right page of Spread 2 */}
           <div
-            onClick={() => onSetSpread(3)}
+            onClick={() => guardedClick(3)}
             className="absolute inset-0 bg-[#f6f2e9] rounded-r-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-l border-slate-300/60"
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -525,9 +562,8 @@ export function InteractiveOpenBook3D({
             </div>
           </div>
 
-          {/* Back Face -> Left page of Spread 3 */}
           <div
-            onClick={() => onSetSpread(2)}
+            onClick={() => guardedClick(2)}
             className="absolute inset-0 bg-[#f1ece1] rounded-l-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-r border-slate-300/60"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
@@ -535,7 +571,7 @@ export function InteractiveOpenBook3D({
               CHAPTER 02 · ARCHITECTURE
             </div>
             <div className="space-y-1.5 sm:space-y-2.5 my-auto">
-              <div className="font-serif text-xs sm:text-xl text-slate-900">
+              <div className="font-editorial text-xs sm:text-xl text-slate-900 font-semibold">
                 {isVi ? "Kiến trúc & Giải pháp" : "System architecture"}
               </div>
               <p className="text-[8.5px] sm:text-[11px] text-slate-600 leading-relaxed line-clamp-5">
@@ -546,14 +582,13 @@ export function InteractiveOpenBook3D({
           </div>
         </div>
 
-        {/* 8. LEAF 1: Front (Spread 1 Right: Title Page) / Back (Spread 2 Left: System Map Intro) */}
+        {/* 8. LEAF 1: Front (Spread 1 Right: Title Page) / Back (Spread 2 Left: Overview) */}
         <div
           style={getLeafStyle(1)}
           className="absolute inset-y-2 left-1 right-2 rounded-r-md cursor-pointer"
         >
-          {/* Front Face -> Right page of Spread 1 (Title Page) */}
           <div
-            onClick={() => onSetSpread(2)}
+            onClick={() => guardedClick(2)}
             className="absolute inset-0 bg-[#f6f2e9] rounded-r-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-l border-slate-300/60"
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -563,10 +598,10 @@ export function InteractiveOpenBook3D({
             </div>
 
             <div className="my-auto space-y-1.5 sm:space-y-2.5">
-              <div className="font-mono text-[7px] sm:text-[8px] tracking-[0.18em] uppercase text-sky-700 font-semibold truncate">
+              <div className="font-mono text-[7px] sm:text-[8px] tracking-[0.16em] uppercase text-sky-700 font-semibold truncate">
                 {project.role[locale]}
               </div>
-              <h4 className="font-serif text-sm sm:text-2xl font-bold text-slate-900 leading-tight">
+              <h4 className="font-editorial text-sm sm:text-2xl font-bold text-slate-900 leading-tight">
                 {project.title}
               </h4>
               <p className="text-[8.5px] sm:text-[11px] text-slate-500 leading-relaxed line-clamp-3 sm:line-clamp-none">
@@ -576,13 +611,12 @@ export function InteractiveOpenBook3D({
 
             <div className="flex items-center justify-between font-mono text-[7px] sm:text-[8px] text-slate-400 uppercase tracking-wider">
               <span>{project.period}</span>
-              <span>CLICK →</span>
+              <span>{isVi ? "KÉO HOẶC CHẠM →" : "DRAG OR CLICK →"}</span>
             </div>
           </div>
 
-          {/* Back Face -> Left page of Spread 2 */}
           <div
-            onClick={() => onSetSpread(1)}
+            onClick={() => guardedClick(1)}
             className="absolute inset-0 bg-[#f1ece1] rounded-l-md p-3 sm:p-7 flex flex-col justify-between overflow-hidden shadow-sm border-r border-slate-300/60"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
@@ -590,8 +624,8 @@ export function InteractiveOpenBook3D({
               CHAPTER 01 · OVERVIEW
             </div>
             <div className="space-y-1.5 sm:space-y-2.5 my-auto">
-              <div className="font-serif text-xs sm:text-xl text-slate-900">
-                {isVi ? "Bản đồ hệ thống" : "System map"}
+              <div className="font-editorial text-xs sm:text-xl text-slate-900 font-semibold">
+                {isVi ? "Tổng quan bài toán" : "System map"}
               </div>
               <p className="text-[8.5px] sm:text-[11px] text-slate-600 leading-relaxed line-clamp-4 sm:line-clamp-5">
                 {project.problem[locale]}
@@ -603,12 +637,9 @@ export function InteractiveOpenBook3D({
           </div>
         </div>
 
-        {/* 9. FRONT HARDCOVER (Hinges open around spine on Spread >= 1) */}
+        {/* 9. FRONT HARDCOVER */}
         <div
-          onClick={() => {
-            if (isClosed) onSetSpread(1);
-            else onSetSpread(0);
-          }}
+          onClick={() => guardedClick(isClosed ? 1 : 0)}
           className="absolute inset-0 rounded-r-lg rounded-l-xs cursor-pointer shadow-2xl"
           style={{
             transformStyle: "preserve-3d",
@@ -618,7 +649,6 @@ export function InteractiveOpenBook3D({
             zIndex: isClosed ? 30 : 2,
           }}
         >
-          {/* Outer Cloth Front Cover */}
           <div
             className="absolute inset-0 rounded-r-lg rounded-l-xs overflow-hidden shadow-[0_25px_55px_rgba(0,0,0,0.45)]"
             style={{
@@ -629,26 +659,25 @@ export function InteractiveOpenBook3D({
             <BookCoverArtwork entry={entry} />
           </div>
 
-          {/* Inner Endpaper Lining (Visible on Left when book is open) */}
           <div
             onClick={(e) => {
               e.stopPropagation();
-              onSetSpread(0);
+              guardedClick(0);
             }}
-            className="absolute inset-0 rounded-l-lg rounded-r-xs p-5 sm:p-7 flex flex-col justify-between border-r border-black/15"
+            className="absolute inset-0 rounded-l-lg rounded-r-xs p-4 sm:p-7 flex flex-col justify-between border-r border-black/15"
             style={{
               backgroundColor: "#e6dfd1",
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
-            <div className="font-mono text-[8px] text-slate-500 uppercase tracking-widest">
+            <div className="font-mono text-[7px] sm:text-[8px] text-slate-500 uppercase tracking-widest">
               EX LIBRIS · HOANGPHUC
             </div>
-            <div className="font-serif italic text-xs text-slate-500">
+            <div className="font-editorial italic text-[10px] sm:text-xs text-slate-600 line-clamp-4">
               {project.tagline[locale]}
             </div>
-            <div className="font-mono text-[8px] text-slate-400 uppercase">
+            <div className="font-mono text-[7px] sm:text-[8px] text-slate-500 uppercase">
               ← {isVi ? "Đóng bìa sách" : "Close cover"}
             </div>
           </div>

@@ -8,7 +8,6 @@ import { Preloader } from "@/components/ui/Preloader";
 import { Header } from "@/components/ui/Header";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { DimensionalWarp } from "@/components/ui/DimensionalWarp";
 import { CertificatesShowcase } from "@/components/sections/CertificatesShowcase";
 import { SelectedProjects } from "@/components/sections/SelectedProjects";
 import { TechStack } from "@/components/sections/TechStack";
@@ -66,9 +65,6 @@ export default function Home() {
 
       {/* 02: The Mindset of a Builder (Origins & Philosophy) */}
       <About />
-
-      {/* 3D Dimensional Warp Portal (Traversing Dimensions Into the Builder Realm) */}
-      <DimensionalWarp />
 
       {/* 03: Selected Projects Showcase (Featured Engineering) */}
       <SelectedProjects />
