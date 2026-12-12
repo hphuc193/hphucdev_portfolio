@@ -17,6 +17,7 @@ import { WhatIDo } from "@/components/sections/WhatIDo";
 import { GitHubRadar } from "@/components/sections/GitHubRadar";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/ui/Footer";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -60,34 +61,52 @@ export default function Home() {
       {/* Floating Pill Dock Navigation */}
       <Header />
 
-      {/* 01: Hero Section ("The Living Device") */}
+      {/* 01: Hero Section */}
       <Hero />
 
-      {/* 02: The Mindset of a Builder (Origins & Philosophy) */}
+      <SectionBridge index="02" labelEn="Builder Manifesto" labelVi="Triết Lý Kiến Tạo" variant="prism" />
+
+      {/* 02: The Mindset of a Builder */}
       <About />
 
-      {/* 03: Selected Projects Showcase (Featured Engineering) */}
+      <SectionBridge index="03" labelEn="Featured Engineering" labelVi="Dự Án Chọn Lọc" variant="prism" />
+
+      {/* 03: Selected Projects Showcase */}
       <SelectedProjects />
 
-      {/* 04: Categorized Tech Stack (No % bars) */}
+      <SectionBridge index="04" labelEn="Technical Matrix" labelVi="Hệ Sinh Thái Kỹ Năng" variant="horizon" />
+
+      {/* 04: Categorized Tech Stack */}
       <TechStack />
+
+      <SectionBridge index="05" labelEn="Career Timeline" labelVi="Kinh Nghiệm & Cột Mốc" variant="horizon" />
 
       {/* 05: Experience & Milestones Timeline */}
       <Experience />
 
+      <SectionBridge index="06" labelEn="Honors & Badges" labelVi="Danh Hiệu & Thành Tích" variant="prism" />
+
       {/* 06: Education & Verified Honors */}
       <EducationAchievements />
 
-      {/* 07: What I Do / What I Bring (Capabilities Accordion) */}
+      <SectionBridge index="07" labelEn="What I Bring" labelVi="Năng Lực Cốt Lõi" variant="horizon" />
+
+      {/* 07: What I Bring */}
       <WhatIDo />
 
-      {/* 08: Verified Credentials & Certificates Showcase (Digital Museum) */}
+      <SectionBridge index="08" labelEn="Archival Museum" labelVi="Bảo Tàng Chứng Chỉ" variant="prism" />
+
+      {/* 08: Verified Credentials & Certificates Showcase */}
       <CertificatesShowcase />
+
+      <SectionBridge index="09" labelEn="Open Source Radar" labelVi="Hoạt Động GitHub" variant="horizon" />
 
       {/* 09: Open Source & Live GitHub Telemetry */}
       <GitHubRadar />
 
-      {/* 10: Contact ("Let's Build Something") */}
+      <SectionBridge index="10" labelEn="Let's Connect" labelVi="Kết Nối Hợp Tác" variant="prism" />
+
+      {/* 10: Contact */}
       <Contact />
 
       {/* 11: Footer with Launch Back to Top & Konami Easter Egg */}

@@ -220,11 +220,20 @@ export function CertificatesShowcase() {
           ========================================================================= */}
       {/* Ceiling Gradient & Museum Atmosphere */}
       <div
-        className={`absolute inset-x-0 top-0 h-44 pointer-events-none z-20 transition-all duration-500 ${
-          isDark
-            ? "bg-gradient-to-b from-black via-[#06080e] to-transparent"
-            : "bg-gradient-to-b from-slate-200/70 via-slate-100/40 to-transparent"
-        }`}
+        className="absolute inset-x-0 top-0 h-36 pointer-events-none z-20 transition-all duration-500"
+        style={{
+          background: isDark
+            ? "linear-gradient(to bottom, #07080c 0%, rgba(6,8,14,0.72) 48%, transparent 100%)"
+            : "linear-gradient(to bottom, #f8fafc 0%, rgba(241,245,249,0.6) 48%, transparent 100%)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-32 pointer-events-none z-20 transition-all duration-500"
+        style={{
+          background: isDark
+            ? "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.65) 48%, transparent 100%)"
+            : "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.65) 48%, transparent 100%)",
+        }}
       />
       <div
         className={`absolute inset-0 pointer-events-none transition-all duration-500 ${

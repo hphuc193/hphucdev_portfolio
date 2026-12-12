@@ -138,6 +138,24 @@ export function SelectedProjects() {
         }}
       />
 
+      {/* Top & bottom multi-stop fades so any book stage color melts cleanly into About & Skills */}
+      <div
+        className="absolute inset-x-0 top-0 h-32 sm:h-40 pointer-events-none z-[2] transition-opacity duration-700"
+        style={{
+          background: isDark
+            ? "linear-gradient(to bottom, #07080c 0%, rgba(7,8,12,0.62) 44%, transparent 100%)"
+            : "linear-gradient(to bottom, #f8fafc 0%, rgba(248,250,252,0.68) 44%, transparent 100%)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-32 sm:h-40 pointer-events-none z-[2] transition-opacity duration-700"
+        style={{
+          background: isDark
+            ? "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.62) 44%, transparent 100%)"
+            : "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.68) 44%, transparent 100%)",
+        }}
+      />
+
       {/* Subtle diagonal studio light shaft */}
       <div
         className="absolute -top-24 left-1/4 w-[60vw] h-[120vh] pointer-events-none opacity-35 rotate-[-18deg]"
@@ -477,7 +495,7 @@ export function SelectedProjects() {
           BOTTOM BOOKSHELF BAR
           ===================================================================== */}
       {!isInspectMode ? (
-        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-8 sm:pb-10 pt-2">
+        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-12 sm:pb-14 pt-2">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             {/* Left: 01 / 05 + Title + Tagline */}
             <div className="max-w-md">
