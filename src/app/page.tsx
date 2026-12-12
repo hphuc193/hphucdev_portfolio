@@ -64,7 +64,7 @@ export default function Home() {
       {/* 01: Hero Section */}
       <Hero />
 
-      <SectionBridge index="02" labelEn="Builder Manifesto" labelVi="Triết Lý Kiến Tạo" variant="prism" />
+      <SectionBridge index="02" labelEn="Builder Manifesto" labelVi="Triết Lý Kiến Tạo" tone="sky" />
 
       {/* 02: The Mindset of a Builder */}
       <About />

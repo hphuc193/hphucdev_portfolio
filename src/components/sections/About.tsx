@@ -240,22 +240,22 @@ export function About() {
         decoding="async"
       />
 
-      {/* Top & bottom atmospheric feather fades so Hero -> About -> Work blend seamlessly */}
+      {/* Deep atmospheric feather fades so Hero -> About -> Work blend seamlessly */}
       <div
-        className="hidden dark:block absolute inset-x-0 top-0 h-24 sm:h-28 pointer-events-none z-[2]"
-        style={{ background: "linear-gradient(to bottom, #050b1a 0%, rgba(5,11,26,0.68) 45%, transparent 100%)" }}
+        className="hidden dark:block absolute inset-x-0 top-0 h-36 sm:h-44 pointer-events-none z-[2]"
+        style={{ background: "linear-gradient(to bottom, #050b1a 0%, rgba(5,11,26,0.85) 28%, rgba(5,11,26,0.4) 62%, transparent 100%)" }}
       />
       <div
-        className="dark:hidden absolute inset-x-0 top-0 h-24 sm:h-28 pointer-events-none z-[2]"
-        style={{ background: "linear-gradient(to bottom, #edf4ff 0%, rgba(237,244,255,0.65) 45%, transparent 100%)" }}
+        className="dark:hidden absolute inset-x-0 top-0 h-36 sm:h-44 pointer-events-none z-[2]"
+        style={{ background: "linear-gradient(to bottom, #edf4ff 0%, rgba(237,244,255,0.85) 28%, rgba(237,244,255,0.4) 62%, transparent 100%)" }}
       />
       <div
-        className="hidden dark:block absolute inset-x-0 bottom-0 h-32 sm:h-40 pointer-events-none z-[5]"
-        style={{ background: "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.62) 48%, transparent 100%)" }}
+        className="hidden dark:block absolute inset-x-0 bottom-0 h-40 sm:h-52 pointer-events-none z-[5]"
+        style={{ background: "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.88) 28%, rgba(7,8,12,0.42) 64%, transparent 100%)" }}
       />
       <div
-        className="dark:hidden absolute inset-x-0 bottom-0 h-32 sm:h-40 pointer-events-none z-[5]"
-        style={{ background: "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.65) 48%, transparent 100%)" }}
+        className="dark:hidden absolute inset-x-0 bottom-0 h-40 sm:h-52 pointer-events-none z-[5]"
+        style={{ background: "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.88) 28%, rgba(248,250,252,0.42) 64%, transparent 100%)" }}
       />
 
       {/* Dark mode atmospheric glow & top-bottom blend */}

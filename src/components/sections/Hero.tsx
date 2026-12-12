@@ -54,8 +54,21 @@ export function Hero() {
         {/* Dark mode only overlays */}
         <div className="hidden dark:block absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-[#050914]/90 via-[#050914]/55 to-transparent pointer-events-none" />
         <div className="hidden dark:block absolute inset-0 bg-[#040814]/50 pointer-events-none" />
-        {/* Smooth bottom atmospheric mist dissolving Hero seamlessly into About */}
-        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-[#edf4ff] via-[#edf4ff]/55 to-transparent dark:from-[#050b1a] dark:via-[#050b1a]/65 dark:to-transparent pointer-events-none" />
+        {/* Deep multi-stop atmospheric cloud mist dissolving Hero seamlessly into About */}
+        <div
+          className="dark:hidden absolute inset-x-0 bottom-0 h-44 sm:h-56 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to top, #edf4ff 0%, rgba(237,244,255,0.88) 26%, rgba(237,244,255,0.45) 58%, transparent 100%)",
+          }}
+        />
+        <div
+          className="hidden dark:block absolute inset-x-0 bottom-0 h-44 sm:h-56 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to top, #050b1a 0%, rgba(5,11,26,0.9) 28%, rgba(5,11,26,0.48) 60%, transparent 100%)",
+          }}
+        />
       </div>
 
       {/* ===== Mobile / Tablet Unified Vertical Background: full-bleed portrait artwork ===== */}
@@ -71,7 +84,20 @@ export function Hero() {
         {/* Dark mode only overlays for mobile */}
         <div className="hidden dark:block absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-[#050914]/92 via-[#050914]/70 to-transparent pointer-events-none" />
         <div className="hidden dark:block absolute inset-0 bg-[#040814]/45 pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#edf4ff] via-[#edf4ff]/55 to-transparent dark:from-[#050b1a] dark:via-[#050b1a]/75 dark:to-transparent pointer-events-none" />
+        <div
+          className="dark:hidden absolute inset-x-0 bottom-0 h-36 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to top, #edf4ff 0%, rgba(237,244,255,0.86) 28%, rgba(237,244,255,0.4) 62%, transparent 100%)",
+          }}
+        />
+        <div
+          className="hidden dark:block absolute inset-x-0 bottom-0 h-36 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to top, #050b1a 0%, rgba(5,11,26,0.9) 30%, rgba(5,11,26,0.45) 64%, transparent 100%)",
+          }}
+        />
       </div>
 
       {/* ===== Content (Unified over background on BOTH Desktop & Mobile) ===== */}
@@ -187,7 +213,7 @@ export function Hero() {
       {/* Scroll Down indicator */}
       <button
         onClick={() => scrollTo("about")}
-        className="hidden lg:flex absolute bottom-9 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)] dark:drop-shadow-none cursor-pointer"
+        className="hidden lg:flex absolute bottom-14 left-1/2 -translate-x-1/2 z-40 flex-col items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)] dark:drop-shadow-none cursor-pointer"
         aria-label="Scroll down"
       >
         <span className="w-6 h-9 rounded-full border-2 border-slate-600/80 dark:border-slate-300/70 bg-white/40 dark:bg-black/25 backdrop-blur-xs flex justify-center pt-1.5">

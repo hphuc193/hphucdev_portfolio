@@ -138,21 +138,21 @@ export function SelectedProjects() {
         }}
       />
 
-      {/* Top & bottom multi-stop fades so any book stage color melts cleanly into About & Skills */}
+      {/* Deep multi-stop edge fades so any book stage color melts smoothly into About & Skills */}
       <div
-        className="absolute inset-x-0 top-0 h-32 sm:h-40 pointer-events-none z-[2] transition-opacity duration-700"
+        className="absolute inset-x-0 top-0 h-40 sm:h-52 pointer-events-none z-[2] transition-opacity duration-700"
         style={{
           background: isDark
-            ? "linear-gradient(to bottom, #07080c 0%, rgba(7,8,12,0.62) 44%, transparent 100%)"
-            : "linear-gradient(to bottom, #f8fafc 0%, rgba(248,250,252,0.68) 44%, transparent 100%)",
+            ? "linear-gradient(to bottom, #07080c 0%, rgba(7,8,12,0.86) 28%, rgba(7,8,12,0.42) 62%, transparent 100%)"
+            : "linear-gradient(to bottom, #f8fafc 0%, rgba(248,250,252,0.88) 28%, rgba(248,250,252,0.45) 62%, transparent 100%)",
         }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 h-32 sm:h-40 pointer-events-none z-[2] transition-opacity duration-700"
+        className="absolute inset-x-0 bottom-0 h-40 sm:h-52 pointer-events-none z-[2] transition-opacity duration-700"
         style={{
           background: isDark
-            ? "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.62) 44%, transparent 100%)"
-            : "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.68) 44%, transparent 100%)",
+            ? "linear-gradient(to top, #07080c 0%, rgba(7,8,12,0.86) 28%, rgba(7,8,12,0.42) 62%, transparent 100%)"
+            : "linear-gradient(to top, #f8fafc 0%, rgba(248,250,252,0.88) 28%, rgba(248,250,252,0.45) 62%, transparent 100%)",
         }}
       />
 
