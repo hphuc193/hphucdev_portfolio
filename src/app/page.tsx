@@ -54,7 +54,7 @@ export default function Home() {
   }, [setActiveSection]);
 
   return (
-    <main className="min-h-screen relative overflow-hidden bg-[var(--bg-base)] text-[var(--text-primary)]">
+    <main className="min-h-screen relative overflow-x-clip bg-[var(--bg-base)] text-[var(--text-primary)]">
       {/* Preloader with HP Monogram & Core Boot Sequence */}
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 

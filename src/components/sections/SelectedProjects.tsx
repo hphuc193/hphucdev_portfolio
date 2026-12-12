@@ -1,235 +1,562 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { portfolioData, ProjectItem } from "@/data/portfolioData";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { IconGithub } from "@/components/ui/SocialIcons";
+import { PROJECT_BOOKS } from "./book/bookData";
+import { BookCoverArtwork, InteractiveOpenBook3D } from "./book/HardcoverBook3D";
 import {
-  FolderGit2,
-  ArrowRight,
-  ExternalLink,
-  Sparkles,
-  Layers,
-  Code2,
+  ChevronLeft,
   ChevronRight,
+  X,
+  Layers,
+  ArrowUpRight,
 } from "lucide-react";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+const SPREAD_TITLES = [
+  { en: "Closed", vi: "Đóng bìa", subEn: "CLICK BOOK TO OPEN", subVi: "NHẤN SÁCH ĐỂ MỞ" },
+  { en: "Title page", vi: "Trang tựa", subEn: "01 / 05", subVi: "01 / 05" },
+  { en: "System map · Plate", vi: "Sơ đồ hệ thống", subEn: "02 / 05", subVi: "02 / 05" },
+  { en: "Architecture · Notes", vi: "Kiến trúc & Điểm nhấn", subEn: "03 / 05", subVi: "03 / 05" },
+  { en: "Stack proof · Matrix", vi: "Ma trận công nghệ", subEn: "04 / 05", subVi: "04 / 05" },
+  { en: "Colophon & Archive", vi: "Hồ sơ & Liên kết", subEn: "05 / 05", subVi: "05 / 05" },
+];
 
 export function SelectedProjects() {
   const { locale, playUiSound, modalProject, openProjectModal, closeProjectModal } = usePortfolio();
+  const isVi = locale === "vi";
 
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeBookIdx, setActiveBookIdx] = useState<number>(0);
+  const [isInspectMode, setIsInspectMode] = useState<boolean>(false);
+  const [spreadIndex, setSpreadIndex] = useState<number>(0); // 0 = Closed, 1..5 = Open spreads
+  const [isSectionFocused, setIsSectionFocused] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
-  // GSAP Horizontal Scroll Pinning
+  const activeEntry = PROJECT_BOOKS[activeBookIdx];
+  const { project, edition } = activeEntry;
+  const isLightBackdrop = edition.isLightBackdrop;
+
+  const textPrimary = isLightBackdrop ? "text-[#141812]" : "text-[#f8fafc]";
+  const textSecondary = isLightBackdrop ? "text-[#141812]/75" : "text-white/75";
+  const textMuted = isLightBackdrop ? "text-[#141812]/55" : "text-white/50";
+  const borderHairline = isLightBackdrop ? "border-[#141812]/20" : "border-white/15";
+  const pillControl = isLightBackdrop
+    ? "border-[#141812]/25 text-[#141812] hover:bg-[#141812] hover:text-[#dde64e]"
+    : "border-white/25 text-white hover:bg-white hover:text-slate-950";
+
+  const prevBook = useCallback(() => {
+    playUiSound("switch");
+    setActiveBookIdx((prev) => (prev - 1 + PROJECT_BOOKS.length) % PROJECT_BOOKS.length);
+  }, [playUiSound]);
+
+  const nextBook = useCallback(() => {
+    playUiSound("switch");
+    setActiveBookIdx((prev) => (prev + 1) % PROJECT_BOOKS.length);
+  }, [playUiSound]);
+
+  const openBookInspector = useCallback(
+    (idx?: number) => {
+      playUiSound("click");
+      if (typeof idx === "number") setActiveBookIdx(idx);
+      setSpreadIndex(0);
+      setIsInspectMode(true);
+    },
+    [playUiSound]
+  );
+
+  const closeBookInspector = useCallback(() => {
+    playUiSound("click");
+    setIsInspectMode(false);
+    setSpreadIndex(0);
+  }, [playUiSound]);
+
+  const handleSetSpread = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(5, next));
+      if (clamped !== spreadIndex) {
+        playUiSound("switch");
+        setSpreadIndex(clamped);
+      }
+    },
+    [spreadIndex, playUiSound]
+  );
+
+  // Keyboard navigation when interacting with or hovering #work
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (modalProject) return;
+      if (isInspectMode) {
+        if (e.key === "Escape") {
+          closeBookInspector();
+        } else if (e.key === "ArrowRight") {
+          handleSetSpread(spreadIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          handleSetSpread(spreadIndex - 1);
+        }
+        return;
+      }
 
-    // Only apply horizontal pin on desktop screens (>= 1024px)
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
-    if (!mediaQuery.matches) return;
+      if (!isSectionFocused) return;
+      if (e.key === "ArrowLeft") prevBook();
+      else if (e.key === "ArrowRight") nextBook();
+      else if (e.key === "Enter") openBookInspector();
+    };
 
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
-
-    const scrollDistance = track.scrollWidth - window.innerWidth + 120;
-
-    const ctx = gsap.context(() => {
-      gsap.to(track, {
-        x: () => -scrollDistance,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${scrollDistance * 1.2}`,
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    modalProject,
+    isInspectMode,
+    isSectionFocused,
+    spreadIndex,
+    closeBookInspector,
+    handleSetSpread,
+    prevBook,
+    nextBook,
+    openBookInspector,
+  ]);
 
   return (
     <section
       ref={sectionRef}
       id="work"
-      className="relative overflow-hidden py-24 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-center"
+      onMouseEnter={() => setIsSectionFocused(true)}
+      onMouseLeave={() => setIsSectionFocused(false)}
+      className="relative w-full min-h-[760px] lg:min-h-screen flex flex-col justify-between overflow-x-clip overflow-y-hidden select-none transition-colors duration-700 ease-out"
+      style={{ backgroundColor: edition.stageBg }}
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-[var(--accent-glow)] blur-[160px] pointer-events-none -z-10 opacity-40" />
+      {/* Dynamic Atmospheric Spotlight matching active book cover */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-all duration-700"
+        style={{
+          background: `radial-gradient(ellipse 70% 58% at 50% 44%, ${edition.stageAccentGlow}, transparent 75%)`,
+        }}
+      />
 
-      {/* Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 w-full mb-8 lg:mb-10">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-3 font-mono text-xs text-[var(--accent-primary)] uppercase tracking-widest mb-2">
-              <FolderGit2 className="w-4 h-4" />
-              <span>03 · {locale === "vi" ? "Dự Án Chọn Lọc" : "Selected Works"}</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[var(--text-primary)]">
-              {locale === "vi" ? "Sản Phẩm Đã Xây Dựng." : "Featured Engineering."}
-            </h2>
-          </div>
+      {/* Subtle diagonal soft studio light shaft */}
+      <div
+        className="absolute -top-24 left-1/4 w-[60vw] h-[120vh] pointer-events-none opacity-25 rotate-[-18deg]"
+        style={{
+          background: isLightBackdrop
+            ? "linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)"
+            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
+        }}
+      />
 
-          <div className="hidden lg:flex items-center gap-2 font-mono text-xs text-[var(--text-tertiary)]">
-            <span>SCROLL HORIZONTALLY</span>
-            <ArrowRight className="w-4 h-4 text-[var(--accent-primary)] animate-pulse" />
+      {/* =====================================================================
+          TOP EDITORIAL BAR (Positioned clear of the floating header pill)
+          ===================================================================== */}
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pt-22 sm:pt-24 lg:pt-20 flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className={`font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase ${textSecondary}`}>
+            03 · {isVi ? "DỰ ÁN CHỌN LỌC" : "FEATURED ENGINEERING"}
           </div>
+          <div className={`font-mono text-[9.5px] sm:text-[10px] tracking-[0.18em] uppercase mt-1 ${textMuted}`}>
+            {isVi ? "NĂM ẤN PHẨM KỸ THUẬT CỐT LÕI" : "FIVE FIELD GUIDES FOR MAKING"}
+          </div>
+        </div>
+
+        <div className="text-right font-mono text-[9.5px] sm:text-[10px] tracking-[0.18em] uppercase">
+          <div className={textSecondary}>EDITION 02 · 2026</div>
+          <div className={`mt-1 ${textMuted}`}>{edition.paletteLabel}</div>
         </div>
       </div>
 
-      {/* Horizontal Scroll Track */}
-      <div className="overflow-x-auto lg:overflow-visible no-scrollbar px-4 md:px-8 lg:px-12">
-        <div
-          ref={trackRef}
-          className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full lg:w-max will-change-transform pb-6 lg:pb-0"
-        >
-          {portfolioData.projects.map((proj, idx) => {
-            return (
-              <SpotlightCard
-                key={proj.id}
-                className="w-full lg:w-[680px] p-6 sm:p-8 rounded-[32px] glass-panel border border-[var(--border-strong)] flex flex-col justify-between shrink-0 shadow-2xl transition-all duration-300 hover:border-[var(--accent-primary)] group"
-                data-cursor="CASE STUDY"
+      {/* =====================================================================
+          CENTER INTERACTIVE STAGE (SHELF VIEW vs FOCUSED BOOK INSPECTOR)
+          ===================================================================== */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-6">
+        <AnimatePresence mode="wait">
+          {!isInspectMode ? (
+            /* ---------------------------------------------------------------
+               MODE A: 3D HARDCOVER BOOKSHELF CAROUSEL
+               --------------------------------------------------------------- */
+            <motion.div
+              key="shelf-mode"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full flex flex-col items-center justify-center my-auto"
+            >
+              {/* Drag-enabled shelf stage (touchAction pan-y preserves vertical scroll!) */}
+              <motion.div
+                className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] flex items-end justify-center cursor-grab active:cursor-grabbing"
+                style={{ perspective: "1500px", touchAction: "pan-y" }}
+                drag="x"
+                dragDirectionLock={true}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.14}
+                onDragEnd={(_, info) => {
+                  const swipe = Math.abs(info.offset.x) > 36 || Math.abs(info.velocity.x) > 400;
+                  if (swipe && info.offset.x > 0) prevBook();
+                  else if (swipe && info.offset.x < 0) nextBook();
+                }}
               >
-                <div>
-                  {/* Top Header Tag row */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-mono font-black text-[var(--accent-primary)]">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[var(--border-color)] text-[var(--text-secondary)] uppercase">
-                        {proj.category}
-                      </span>
-                      {proj.featured && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-bold">
-                          FLAGSHIP
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-xs font-mono text-[var(--text-tertiary)]">{proj.period}</span>
-                  </div>
+                {/* The 5 Hardcover Project Books standing on the shelf */}
+                <div className="relative w-full h-full flex items-end justify-center pb-[26px] sm:pb-[30px]">
+                  {PROJECT_BOOKS.map((entryItem, idx) => {
+                    const total = PROJECT_BOOKS.length;
+                    let diff = (idx - activeBookIdx + total) % total;
+                    if (diff > 2) diff -= total;
 
-                  {/* Visual High-Fidelity UI Mockup Showcase */}
-                  {proj.image && (
-                    <div
-                      onClick={() => {
-                        playUiSound("click");
-                        openProjectModal(proj);
-                      }}
-                      className="relative w-full h-[210px] sm:h-[260px] rounded-2xl overflow-hidden mb-6 border border-[var(--border-strong)] bg-black/50 group/img cursor-pointer transition-all duration-500 hover:border-[var(--accent-primary)] shadow-lg"
-                    >
-                      <img
-                        src={`${proj.image}?v=20261012c`}
-                        alt={proj.title}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-transparent to-transparent opacity-75" />
-                      
-                      {/* Telemetry badge on mockup */}
-                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-[var(--accent-primary)] border border-white/10 flex items-center gap-1.5 font-bold shadow-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-                        <span>UI PROTOTYPE</span>
-                      </div>
+                    const isActive = diff === 0;
+                    const isAdjacent = Math.abs(diff) === 1;
 
-                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono text-white/90">
-                        <span className="truncate drop-shadow-md font-semibold">{proj.title}</span>
-                        <span className="text-[11px] text-[var(--accent-primary)] font-bold uppercase tracking-wider underline">
-                          {locale === "vi" ? "Xem sơ đồ ↗" : "Inspect ↗"}
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                    // Responsive horizontal offsets
+                    const xOffsetPercent = diff * 116;
+                    const rotateY = diff === 0 ? 0 : diff < 0 ? 12 : -12;
+                    const scale = isActive ? 1.13 : isAdjacent ? 0.92 : 0.82;
+                    const opacity = isActive ? 1 : isAdjacent ? 0.94 : 0.72;
+                    const zIndex = isActive ? 30 : isAdjacent ? 20 : 10;
 
-                  {/* Title */}
-                  <h3 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors tracking-tight mb-2">
-                    {proj.title}
-                  </h3>
-
-                  {/* Tagline */}
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5 font-normal">
-                    {locale === "vi" ? proj.tagline.vi : proj.tagline.en}
-                  </p>
-
-                  {/* Technical Highlights list */}
-                  <div className="space-y-2 mb-5">
-                    {proj.highlights.slice(0, 2).map((h, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)]">
-                        <span className="text-[var(--accent-primary)] mt-0.5 font-bold">✦</span>
-                        <span>{locale === "vi" ? h.vi : h.en}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Stack Pills */}
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {proj.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-lg bg-[var(--bg-base)] border border-[var(--border-color)] text-xs font-mono text-[var(--text-primary)] font-medium"
+                    return (
+                      <motion.div
+                        key={entryItem.project.id}
+                        className="absolute bottom-[26px] sm:bottom-[30px] w-[185px] h-[270px] sm:w-[215px] sm:h-[312px] lg:w-[235px] lg:h-[342px] cursor-pointer will-change-transform origin-bottom"
+                        style={{
+                          zIndex,
+                          transformStyle: "preserve-3d",
+                          touchAction: "pan-y",
+                        }}
+                        animate={{
+                          x: `${xOffsetPercent}%`,
+                          rotateY,
+                          scale,
+                          opacity,
+                          y: isActive ? -6 : 0,
+                        }}
+                        whileHover={{
+                          y: isActive ? -12 : -6,
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 26,
+                          mass: 0.85,
+                        }}
+                        onClick={() => {
+                          if (isActive) openBookInspector(idx);
+                          else {
+                            playUiSound("switch");
+                            setActiveBookIdx(idx);
+                          }
+                        }}
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        {/* Floor contact shadow under book */}
+                        <div
+                          className="absolute -bottom-2.5 inset-x-2 h-4 rounded-full blur-md pointer-events-none transition-opacity"
+                          style={{
+                            background: isActive ? "rgba(0,0,0,0.65)" : "rgba(0,0,0,0.45)",
+                          }}
+                        />
+
+                        {/* Bookmark Ribbon hanging off the shelf edge */}
+                        <div
+                          className="absolute left-5 -bottom-2.5 w-2 h-3.5 rounded-b-xs shadow-sm z-10 pointer-events-none"
+                          style={{ backgroundColor: entryItem.edition.ribbonColor }}
+                        />
+
+                        {/* 3D Book Volume Container */}
+                        <div
+                          className="relative w-full h-full rounded-r-md rounded-l-xs overflow-hidden transition-shadow duration-300"
+                          style={{
+                            backgroundColor: entryItem.edition.coverBg,
+                            boxShadow: isActive
+                              ? "12px 16px 38px rgba(0,0,0,0.45), -3px 0 12px rgba(0,0,0,0.28)"
+                              : "6px 10px 24px rgba(0,0,0,0.32)",
+                          }}
+                        >
+                          {/* Subtle right-side page thickness accent */}
+                          <div
+                            className="absolute inset-y-1 right-0 w-[6px] pointer-events-none opacity-85"
+                            style={{
+                              background:
+                                "repeating-linear-gradient(90deg, #ede7d9 0px, #ede7d9 1px, #d1c7b2 1px, #d1c7b2 2px)",
+                            }}
+                          />
+                          <BookCoverArtwork entry={entryItem} compact />
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Sculpted Dark Wooden / Obsidian Architectural Shelf Plank */}
+                <div className="absolute bottom-0 inset-x-[-8vw] h-[28px] sm:h-[32px] pointer-events-none z-25">
+                  {/* Top bevel sheen */}
+                  <div
+                    className="h-[5px] w-full"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(45,35,30,0.95))",
+                    }}
+                  />
+                  {/* Main shelf face */}
+                  <div
+                    className="h-[18px] sm:h-[22px] w-full"
+                    style={{
+                      background: "linear-gradient(to bottom, #2c2421, #191412)",
+                    }}
+                  />
+                  {/* Shelf bottom shadow */}
+                  <div
+                    className="h-10 w-full"
+                    style={{
+                      background: "linear-gradient(to bottom, rgba(0,0,0,0.55), transparent)",
+                    }}
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+          ) : (
+            /* ---------------------------------------------------------------
+               MODE B: FOCUSED 3D OPENABLE BOOK INSPECTION VIEW
+               --------------------------------------------------------------- */
+            <motion.div
+              key="inspect-mode"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center my-auto"
+            >
+              {/* Left Stage: Interactive 3D Hardcover Book */}
+              <div className="lg:col-span-7 min-w-0 w-full flex flex-col items-center justify-center relative">
+                <InteractiveOpenBook3D
+                  entry={activeEntry}
+                  spreadIndex={spreadIndex}
+                  onSetSpread={handleSetSpread}
+                  onInspectFullModal={() => {
+                    playUiSound("click");
+                    openProjectModal(project);
+                  }}
+                  locale={locale}
+                />
+              </div>
+
+              {/* Right Column: Editorial Project Specification & Page Controls */}
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-center space-y-4 sm:space-y-5 max-w-xl mx-auto lg:mx-0 w-full px-1 sm:px-0">
+                {/* Eyebrow + Close Button Row */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className={`font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase pt-1 ${textSecondary}`}>
+                    {edition.volumeRoman} · {edition.discipline[locale]}
+                  </div>
+
+                  <button
+                    onClick={closeBookInspector}
+                    aria-label="Close book inspector"
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all cursor-pointer shrink-0 ${pillControl}`}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Serif Editorial Title */}
+                <h3 className={`font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-tight leading-[1.06] ${textPrimary}`}>
+                  {project.title}
+                </h3>
+
+                {/* Narrative Summary */}
+                <p className={`text-sm sm:text-[15px] leading-relaxed font-normal ${textSecondary}`}>
+                  {project.summary[locale]}
+                </p>
+
+                {/* 2x2 Architectural Spec Grid */}
+                <div className={`py-4 border-y grid grid-cols-2 gap-x-6 gap-y-4 ${borderHairline}`}>
+                  <div>
+                    <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase mb-1 ${textMuted}`}>
+                      {isVi ? "ĐÓNG GÁY / BÌA" : "BINDING"}
+                    </div>
+                    <div className={`text-xs sm:text-[13px] leading-snug ${textPrimary}`}>
+                      {edition.bindingDesc[locale]}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase mb-1 ${textMuted}`}>
+                      {isVi ? "ĐỊNH DẠNG" : "FORMAT"}
+                    </div>
+                    <div className={`text-xs sm:text-[13px] leading-snug ${textPrimary}`}>
+                      {edition.formatDesc[locale]}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase mb-1 ${textMuted}`}>
+                      {isVi ? "VAI TRÒ & THỜI GIAN" : "ROLE & PERIOD"}
+                    </div>
+                    <div className={`text-xs sm:text-[13px] leading-snug ${textPrimary}`}>
+                      {project.role[locale]} · {project.period}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase mb-1 ${textMuted}`}>
+                      {isVi ? "CHỦ ĐỀ BÌA" : "MOTIF"}
+                    </div>
+                    <div className={`text-xs sm:text-[13px] leading-snug ${textPrimary}`}>
+                      {edition.motifTitle[locale]}
+                    </div>
                   </div>
                 </div>
 
-                {/* Bottom Action Row */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[var(--border-color)] mt-auto">
+                {/* Page Turner Bar (`<` · Closed / Spread Name 01/05 · `>`) */}
+                <div className="flex items-center justify-between gap-4 pt-1">
+                  <button
+                    onClick={() => handleSetSpread(spreadIndex - 1)}
+                    disabled={spreadIndex === 0}
+                    aria-label="Previous spread"
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${pillControl}`}
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <div className="text-center">
+                    <div className={`font-serif text-base sm:text-lg ${textPrimary}`}>
+                      {isVi ? SPREAD_TITLES[spreadIndex].vi : SPREAD_TITLES[spreadIndex].en}
+                    </div>
+                    <div className={`font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase mt-0.5 ${textMuted}`}>
+                      {isVi ? SPREAD_TITLES[spreadIndex].subVi : SPREAD_TITLES[spreadIndex].subEn}
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleSetSpread(spreadIndex + 1)}
+                    disabled={spreadIndex === 5}
+                    aria-label="Next spread"
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${pillControl}`}
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Deep Dive Action Pills (Preserve Full Case Study & GitHub Links) */}
+                <div className={`pt-3 border-t flex flex-wrap items-center justify-between gap-3 ${borderHairline}`}>
                   <button
                     onClick={() => {
                       playUiSound("click");
-                      openProjectModal(proj);
+                      openProjectModal(project);
                     }}
-                    className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-mono font-bold transition-all cursor-pointer ${pillControl}`}
                   >
-                    <span>{locale === "vi" ? "Xem Case Study & Sơ Đồ" : "View Case Study & Diagram"}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>{isVi ? "Xem Case Study & Sơ Đồ" : "Full Case Study & Diagram"}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="flex items-center gap-2">
-                    {proj.githubUrl ? (
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2.5 rounded-full border border-[var(--border-color)] hover:border-[var(--accent-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                        title="GitHub Repository"
-                        data-cursor="GITHUB"
-                      >
-                        <IconGithub className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <span className="text-[11px] font-mono text-[var(--text-tertiary)] px-2.5 py-1 rounded-full bg-[var(--border-color)]">
-                        {proj.isComingSoon
-                          ? locale === "vi"
-                            ? "Sắp ra mắt"
-                            : "Coming soon"
-                          : "Private"}
-                      </span>
-                    )}
-                  </div>
+                  {project.githubUrl ? (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline ${textSecondary}`}
+                    >
+                      <IconGithub className="w-4 h-4" />
+                      <span>GitHub</span>
+                    </a>
+                  ) : (
+                    <span className={`font-mono text-[10px] uppercase tracking-wider ${textMuted}`}>
+                      {project.isComingSoon ? (isVi ? "Sắp ra mắt" : "Coming Soon") : "Research Prototype"}
+                    </span>
+                  )}
                 </div>
-              </SpotlightCard>
-            );
-          })}
-        </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Case Study Modal with Interactive Architecture Diagram */}
+      {/* =====================================================================
+          BOTTOM BOOKSHELF BAR (SHOWN IN SHELF MODE)
+          ===================================================================== */}
+      {!isInspectMode ? (
+        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-8 sm:pb-10 pt-2">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            {/* Left: 01 / 05 + Title + Tagline */}
+            <div className="max-w-md">
+              <div className="flex items-baseline gap-3 sm:gap-4">
+                <span className={`font-mono text-xs sm:text-sm font-semibold ${textMuted}`}>
+                  0{activeBookIdx + 1} / 0{PROJECT_BOOKS.length}
+                </span>
+                <h2 className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight ${textPrimary}`}>
+                  {project.title}
+                </h2>
+              </div>
+              <p className={`text-xs sm:text-sm mt-1.5 line-clamp-1 ${textSecondary}`}>
+                {project.tagline[locale]}
+              </p>
+            </div>
+
+            {/* Center: <  OPEN  > Controls */}
+            <div className="flex items-center gap-3 self-start md:self-center">
+              <button
+                onClick={prevBook}
+                aria-label="Previous project book"
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${textSecondary} hover:opacity-100`}
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={() => openBookInspector()}
+                className={`px-6 py-2.5 rounded-full border font-mono text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer active:scale-95 ${pillControl}`}
+              >
+                {isVi ? "MỞ SÁCH" : "OPEN"}
+              </button>
+
+              <button
+                onClick={nextBook}
+                aria-label="Next project book"
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${textSecondary} hover:opacity-100`}
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Right: Progress Segment Bars + Hint */}
+            <div className="flex flex-col items-start md:items-end gap-2">
+              <div className="flex items-center gap-1.5">
+                {PROJECT_BOOKS.map((b, i) => {
+                  const active = i === activeBookIdx;
+                  return (
+                    <button
+                      key={b.project.id}
+                      onClick={() => {
+                        playUiSound("switch");
+                        setActiveBookIdx(i);
+                      }}
+                      aria-label={`Select ${b.project.title}`}
+                      className={`h-[2.5px] rounded-full transition-all duration-300 cursor-pointer ${
+                        active
+                          ? isLightBackdrop
+                            ? "w-7 bg-[#141812]"
+                            : "w-7 bg-white"
+                          : isLightBackdrop
+                            ? "w-3.5 bg-[#141812]/30 hover:bg-[#141812]/60"
+                            : "w-3.5 bg-white/30 hover:bg-white/60"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+              <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase ${textMuted}`}>
+                DRAG · ARROWS · SELECT
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 pb-6 flex justify-center lg:justify-end">
+          <div className={`font-mono text-[9.5px] tracking-[0.18em] uppercase ${textMuted}`}>
+            {isVi ? "NHẤN TRANG ĐỂ LẬT · ESC ĐỂ QUAY LẠI KỆ SÁCH" : "CLICK PAGES TO TURN · ESC TO RETURN TO SHELF"}
+          </div>
+        </div>
+      )}
+
+      {/* Existing Full Interactive Case Study Modal (Accessible inside Book Colophon or Details) */}
       {modalProject && <ProjectModal project={modalProject} onClose={closeProjectModal} />}
     </section>
   );

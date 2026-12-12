@@ -87,10 +87,15 @@ export function ProjectModal({ project, onClose }: ModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-strong)] rounded-[32px] w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl relative flex flex-col">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
+    >
+      <div className="bg-[var(--bg-card)] border border-[var(--border-strong)] rounded-[32px] w-full max-w-4xl max-h-[92vh] overflow-hidden shadow-2xl relative flex flex-col">
         {/* Modal Sticky Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between p-6 sm:p-8 bg-[var(--bg-card)]/90 backdrop-blur-md border-b border-[var(--border-color)]">
+        <div className="flex items-center justify-between p-6 sm:p-8 bg-[var(--bg-card)]/90 backdrop-blur-md border-b border-[var(--border-color)] shrink-0">
           <div>
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[var(--accent-primary)] text-black font-bold uppercase">
@@ -116,7 +121,7 @@ export function ProjectModal({ project, onClose }: ModalProps) {
         </div>
 
         {/* Modal Content */}
-        <div className="p-6 sm:p-8 space-y-8">
+        <div className="p-6 sm:p-8 space-y-8 overflow-y-auto flex-1">
           {/* Visual Showcase Banner */}
           {project.image && (
             <div className="relative w-full h-56 sm:h-72 md:h-88 rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-black/60 group">
