@@ -868,96 +868,58 @@ function MuseumArtifactPlinth({
         }`}
       />
 
-      {/* 2. Glass Vitrine Monolith Showcase with 3D Tilt */}
+      {/* 2. Direct Frameless Certificate Sheet with 3D Tilt & Floating Shadow */}
       <div
-        className={`relative w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] p-2 sm:p-2.5 lg:p-3 backdrop-blur-2xl transition-all duration-500 ${
-          isDark
-            ? "bg-gradient-to-b from-white/10 via-zinc-900/60 to-black/95 border border-white/15 shadow-[0_35px_100px_rgba(0,0,0,0.9)] group-hover:border-sky-400 group-hover:shadow-[0_45px_110px_rgba(56,189,248,0.35)]"
-            : "bg-gradient-to-b from-white via-slate-50/95 to-slate-100/95 border border-slate-300/80 shadow-[0_25px_60px_rgba(15,23,42,0.12)] group-hover:border-sky-500 group-hover:shadow-[0_35px_80px_rgba(2,132,199,0.25)]"
-        }`}
+        className="relative inline-flex items-center justify-center transition-all duration-500"
         style={{
           perspective: 1600,
           transform: isDesktop
             ? `perspective(1600px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg) scale(${
-                isHovered ? 1.025 : 1
+                isHovered ? 1.03 : 1
               })`
             : "none",
-          transition: "transform 0.22s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease",
+          transition: "transform 0.22s cubic-bezier(0.25, 1, 0.5, 1)",
         }}
       >
-        {/* Certificate Display Vitrine: Tailored height per orientation to eliminate excess vertical void */}
         <div
-          className={`relative w-full rounded-[14px] sm:rounded-[16px] lg:rounded-[18px] overflow-hidden flex items-center justify-center p-2 sm:p-2.5 lg:p-3 transition-all duration-300 ${
-            isPortrait
-              ? "h-[290px] sm:h-[350px] md:h-[390px] lg:h-[420px] lg:max-h-[50vh]"
-              : "h-[175px] sm:h-[210px] md:h-[235px] lg:h-[260px] lg:max-h-[34vh]"
-          } ${
+          className={`relative inline-flex items-center justify-center rounded-[4px] transition-all duration-500 ease-out group-hover:scale-[1.015] ${
             isDark
-              ? "bg-black"
-              : "bg-slate-100/90 border border-slate-200/80 shadow-inner"
+              ? "shadow-[0_28px_65px_rgba(0,0,0,0.92),0_10px_28px_rgba(56,189,248,0.18)] group-hover:shadow-[0_38px_85px_rgba(0,0,0,0.95),0_14px_40px_rgba(56,189,248,0.34)]"
+              : "shadow-[0_24px_55px_rgba(15,23,42,0.22),0_8px_22px_rgba(2,132,199,0.14)] group-hover:shadow-[0_34px_75px_rgba(15,23,42,0.28),0_12px_34px_rgba(2,132,199,0.26)]"
           }`}
         >
-          {/* Authentic Document Scan */}
+          {/* Authentic Frameless Document Scan */}
           <img
             src={`${cert.image}?${CACHE_KEY}`}
             alt={cert.title}
-            className="w-full h-full object-contain block transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+            className={`w-auto object-contain block rounded-[3px] ${
+              isPortrait
+                ? "max-w-full h-[295px] sm:h-[355px] md:h-[400px] lg:h-[430px] lg:max-h-[52vh]"
+                : "max-w-full h-[185px] sm:h-[225px] md:h-[255px] lg:h-[285px] lg:max-h-[36vh]"
+            }`}
             loading="lazy"
             decoding="async"
           />
 
-          {/* Dynamic Specular Glass Glint Line Following Cursor (Desktop only) */}
+          {/* Dynamic Specular Sheen Line Following Cursor (Desktop only) */}
           {isDesktop && (
             <div
-              className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-70 transition-opacity duration-300"
+              className="absolute inset-0 rounded-[3px] overflow-hidden pointer-events-none opacity-0 group-hover:opacity-60 transition-opacity duration-300"
               style={{
                 background: isDark
-                  ? `linear-gradient(${110 + tilt.x * 2.5}deg, transparent 38%, rgba(255,255,255,0.2) 50%, transparent 62%)`
-                  : `linear-gradient(${110 + tilt.x * 2.5}deg, transparent 38%, rgba(255,255,255,0.6) 50%, transparent 62%)`,
+                  ? `linear-gradient(${110 + tilt.x * 2.5}deg, transparent 38%, rgba(255,255,255,0.18) 50%, transparent 62%)`
+                  : `linear-gradient(${110 + tilt.x * 2.5}deg, transparent 38%, rgba(255,255,255,0.5) 50%, transparent 62%)`,
               }}
             />
           )}
 
-          {/* Minimalist Top Corner Archival Stamp */}
-          <div
-            className={`absolute top-3 sm:top-4 left-3 sm:left-4 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-mono font-bold pointer-events-none shadow-lg flex items-center gap-1.5 transition-colors ${
-              isDark
-                ? "bg-black/85 backdrop-blur-md border border-white/15 text-sky-400"
-                : "bg-white/95 backdrop-blur-md border border-slate-200 text-sky-600 shadow-sm"
-            }`}
-          >
+          {/* Luxury Hover Inspection Pill (Appears on hover - Desktop only) */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-300 hidden lg:flex items-center justify-center p-6 pointer-events-none">
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isDark ? "bg-sky-400" : "bg-sky-500"
-              }`}
-            />
-            <span>№ 0{index + 1}</span>
-            <span className={isDark ? "text-zinc-500" : "text-slate-300"}>·</span>
-            <span className={isDark ? "text-zinc-300" : "text-slate-600"}>{cert.code}</span>
-          </div>
-
-          {/* Minimalist Top Right Orientation Badge */}
-          <div
-            className={`absolute top-3 sm:top-4 right-3 sm:right-4 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[8px] sm:text-[9px] font-mono pointer-events-none transition-colors ${
-              isDark
-                ? "bg-black/75 backdrop-blur-md border border-white/10 text-zinc-400"
-                : "bg-white/90 backdrop-blur-md border border-slate-200 text-slate-500 shadow-sm"
-            }`}
-          >
-            {isPortrait ? "PORTRAIT SCAN" : "LANDSCAPE ARCHIVE"}
-          </div>
-
-          {/* Luxury Hover Inspection Pill (Appears over artwork on hover - Desktop only) */}
-          <div
-            className={`absolute inset-0 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 hidden lg:flex items-center justify-center p-6 ${
-              isDark ? "bg-black/40" : "bg-slate-900/25"
-            }`}
-          >
-            <span
-              className={`px-7 py-3.5 rounded-full text-xs font-mono font-black tracking-wider flex items-center gap-2.5 scale-95 group-hover:scale-100 transition-transform duration-300 ${
+              className={`px-6 py-3 rounded-full text-xs font-mono font-black tracking-wider flex items-center gap-2.5 scale-95 group-hover:scale-100 transition-transform duration-300 ${
                 isDark
-                  ? "bg-sky-400 text-black shadow-[0_0_30px_rgba(56,189,248,0.6)]"
-                  : "bg-sky-600 text-white shadow-[0_10px_30px_rgba(2,132,199,0.4)]"
+                  ? "bg-sky-400 text-black shadow-[0_10px_32px_rgba(56,189,248,0.55)]"
+                  : "bg-sky-600 text-white shadow-[0_12px_32px_rgba(2,132,199,0.45)]"
               }`}
             >
               <Maximize2 className="w-4 h-4" />
@@ -967,19 +929,37 @@ function MuseumArtifactPlinth({
         </div>
       </div>
 
-      {/* 3. Pedestal Underglow Neon LED Strip */}
+      {/* Minimal Floating Index Label Under Shadow */}
       <div
-        className={`w-[86%] h-2.5 mx-auto mt-2 rounded-full blur-[2px] transition-all duration-500 ${
+        className={`mt-3 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider flex items-center gap-1.5 transition-colors ${
           isDark
-            ? "bg-gradient-to-r from-transparent via-sky-400/40 to-transparent shadow-[0_12px_24px_rgba(56,189,248,0.35)] group-hover:via-sky-400/85"
-            : "bg-gradient-to-r from-transparent via-sky-500/35 to-transparent shadow-[0_8px_20px_rgba(2,132,199,0.25)] group-hover:via-sky-500/75"
+            ? "text-zinc-400 group-hover:text-sky-300"
+            : "text-slate-500 group-hover:text-sky-600"
+        }`}
+      >
+        <span
+          className={`w-1.5 h-1.5 rounded-full ${
+            isDark ? "bg-sky-400" : "bg-sky-500"
+          }`}
+        />
+        <span>№ 0{index + 1}</span>
+        <span className="opacity-40">·</span>
+        <span>{cert.code}</span>
+      </div>
+
+      {/* 3. Soft Floor Underglow Strip */}
+      <div
+        className={`w-[72%] h-2 mx-auto mt-1.5 rounded-full blur-[3px] transition-all duration-500 ${
+          isDark
+            ? "bg-gradient-to-r from-transparent via-sky-400/35 to-transparent group-hover:via-sky-400/75"
+            : "bg-gradient-to-r from-transparent via-sky-500/30 to-transparent group-hover:via-sky-500/65"
         }`}
       />
 
-      {/* 4. Realistic Gloss Museum Floor Specular Reflection */}
+      {/* 4. Realistic Floor Specular Shadow Reflection */}
       <div
-        className={`w-[78%] h-10 mx-auto -mt-1 bg-gradient-to-b from-sky-400/20 via-sky-400/5 to-transparent blur-md pointer-events-none -z-10 transition-opacity duration-500 group-hover:opacity-100 ${
-          isDark ? "opacity-60" : "opacity-40"
+        className={`w-[68%] h-8 mx-auto -mt-1 bg-gradient-to-b from-sky-400/15 via-sky-400/5 to-transparent blur-md pointer-events-none -z-10 transition-opacity duration-500 group-hover:opacity-100 ${
+          isDark ? "opacity-55" : "opacity-35"
         }`}
       />
     </div>

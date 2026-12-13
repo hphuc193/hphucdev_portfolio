@@ -21,48 +21,31 @@ const PILLARS = [
   { label: "AI/ML", logo: "/images/logos/ai-agent-logo.png" },
 ];
 
-/* ---------- Custom Crisp Brand Emblems for the 3 Floating Cards ---------- */
-function UmtBadge() {
+/* ---------- Official Rounded Institution Badges for the 3 Floating Cards ---------- */
+function BadgeImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <span className="shrink-0 inline-flex items-center justify-center px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-white border border-slate-200/90 shadow-2xs text-[9px] sm:text-[11px] font-black text-[#172e6e] tracking-tight leading-none">
-      UMT<sup className="text-[#2563EB] text-[8px] sm:text-[9px] ml-0.5 font-extrabold">+</sup>
+    <span className="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-[10px] sm:rounded-[12px] bg-white overflow-hidden border border-slate-200/80 dark:border-white/15 shadow-[0_3px_10px_rgba(15,23,42,0.08)] flex items-center justify-center p-1">
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-full object-contain rounded-[6px] sm:rounded-[8px]"
+        loading="lazy"
+        decoding="async"
+      />
     </span>
   );
+}
+
+function UmtBadge() {
+  return <BadgeImage src="/images/badges/scholarship.jpg" alt="UMT 175M Maker Scholarship" />;
 }
 
 function UnEmblemBadge() {
-  return (
-    <span className="shrink-0 w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center p-1">
-      <svg viewBox="0 0 36 36" className="w-full h-full text-[#0284C7]" fill="none" aria-hidden>
-        <circle cx="18" cy="17" r="7.5" stroke="currentColor" strokeWidth="1.5" />
-        <ellipse cx="18" cy="17" rx="3.8" ry="7.5" stroke="currentColor" strokeWidth="1.2" />
-        <line x1="10.5" y1="17" x2="25.5" y2="17" stroke="currentColor" strokeWidth="1.2" />
-        <line x1="18" y1="9.5" x2="18" y2="24.5" stroke="currentColor" strokeWidth="1.2" />
-        <path
-          d="M11 26.5C7.2 23.8 5.8 18.8 7.2 13.8C8 11 9.8 8.8 12 7.5M25 26.5C28.8 23.8 30.2 18.8 28.8 13.8C28 11 26.2 8.8 24 7.5"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeDasharray="2.2 1.6"
-        />
-        <path d="M14.5 27.5L18 25.5L21.5 27.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
+  return <BadgeImage src="/images/badges/fellowship.jpg" alt="UNJ Indonesia Fellowship" />;
 }
 
 function VpbankBadge() {
-  return (
-    <span className="shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-white border border-slate-200/90 shadow-2xs leading-none">
-      <svg viewBox="0 0 20 18" className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" aria-hidden>
-        <path d="M10 2C8.4 5.2 8.4 8.5 10 11.5C11.6 8.5 11.6 5.2 10 2Z" fill="#E31837" />
-        <path d="M3 6.5C4.5 9.8 6.8 11.6 9.8 12C8.2 9 6 7.1 3 6.5Z" fill="#E31837" />
-        <path d="M17 6.5C15.5 9.8 13.2 11.6 10.2 12C11.8 9 14 7.1 17 6.5Z" fill="#E31837" />
-        <path d="M6.5 13.5C8.5 14.8 11.5 14.8 13.5 13.5" stroke="#008744" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-      <span className="text-[9px] sm:text-[11px] font-extrabold text-[#008744] tracking-tight">vpbank</span>
-    </span>
-  );
+  return <BadgeImage src="/images/badges/hackathon.jpg" alt="VPBank Technology Hackathon 2025" />;
 }
 
 /* ---------- Floating Glassmorphic Credential Card ---------- */
