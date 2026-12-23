@@ -37,7 +37,7 @@ export interface ProjectItem {
     timeframe?: string;
     disclaimer: MultilingualText;
   };
-  screenMockupType: "flood" | "aivideo" | "cinema" | "homeservice" | "xray";
+  screenMockupType: "flood" | "aivideo" | "cinema" | "homeservice" | "hpxlabs";
 }
 
 export interface ExperienceItem {
@@ -516,69 +516,73 @@ export const portfolioData: PortfolioData = {
       screenMockupType: "homeservice",
     },
     {
-      id: "xray-ai-prediction",
-      title: "X-Ray AI Prediction",
+      id: "hpx-labs",
+      title: "HPX labs",
       tagline: {
-        en: "Academic computer vision research prototype for chest radiograph pulmonary anomaly analysis.",
-        vi: "Dự án nghiên cứu thị giác máy tính phân tích bất thường ảnh X-quang phổi giao diện Streamlit.",
+        en: "All-in-one local-first Windows desktop utility integrating 50+ tools for AI image editing, PDF, FFmpeg media, speech & dev workflows.",
+        vi: "Bộ công cụ desktop Windows tất-cả-trong-một xử lý cục bộ (Local-First) với 50+ tính năng ảnh AI, PDF, FFmpeg, giọng nói & lập trình.",
       },
-      period: "2024 – 2025",
-      category: "ai",
+      period: "12/2026",
+      category: "fullstack",
       role: {
-        en: "AI Research & Prototyping",
-        vi: "Nghiên cứu & Thử nghiệm AI",
+        en: "Creator & Full-Stack Desktop Architect",
+        vi: "Tác giả & Kiến trúc sư Ứng dụng Desktop",
       },
-      featured: false,
-      githubUrl: "https://github.com/hphuc193/XRayPrediction",
-      demoUrl: undefined,
+      featured: true,
+      githubUrl: "https://github.com/hphuc193/hpx-labs",
+      demoUrl: "https://hphuc193.github.io/hpx-labs/",
       isComingSoon: false,
-      image: "/images/projects/xray-ai.jpg",
+      image: "/images/projects/hpx-labs.png",
       techStack: [
-        "Python",
-        "Computer Vision",
-        "Machine Learning",
-        "Streamlit",
-        "Image Processing",
+        "Electron 41",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Python Worker Pool",
+        "FFmpeg",
+        "PyMuPDF",
+        "OpenCV",
+        "faster-whisper",
       ],
       summary: {
-        en: "Academic exploration in medical imaging and computer vision. Implements an interactive Streamlit application to inspect chest radiographs, preprocess scans, and demonstrate convolutional deep learning prototypes. Strictly an educational prototype, not for clinical diagnosis.",
-        vi: "Dự án nghiên cứu học thuật trong lĩnh vực thị giác máy tính xử lý ảnh y tế. Xây dựng ứng dụng Streamlit tương tác để nạp ảnh X-quang lồng ngực, tiền xử lý và thử nghiệm mô hình học sâu. Đây là dự án học thuật/prototype, không phải công cụ chẩn đoán lâm sàng.",
+        en: "Free, open-source MIT desktop suite for Windows 10/11 running 50+ utilities 100% locally with zero telemetry. Combines an AI Image Editor Studio (inpaint, prompt edits, rembg, HSL curves), full PDF suite, FFmpeg video & speech/voice cloning studio, batch processor, and automated multi-step workflow builder.",
+        vi: "Ứng dụng desktop mã nguồn mở (MIT) cho Windows 10/11 tích hợp 50+ công cụ chạy 100% cục bộ, không theo dõi. Kết hợp Image Editor Studio AI (xóa vật thể, chỉnh sửa theo lệnh, rembg), bộ xử lý PDF, Audio/Video FFmpeg & nhân bản giọng nói AI, xử lý hàng loạt và quy trình tự động.",
       },
       problem: {
-        en: "Understanding how convolutional feature extractors interpret thoracic radiographic patterns and visualizing classification regions.",
-        vi: "Nghiên cứu cách mô hình học sâu trích xuất đặc trưng hình ảnh trên ảnh chụp X-quang lồng ngực và trực quan hóa các vùng nhận diện.",
+        en: "Everyday image, PDF, video, speech, and developer file tasks often force users onto fragmented online tools that impose file size limits, paywalls, and privacy risks.",
+        vi: "Các tác vụ xử lý ảnh, PDF, video, chuyển giọng nói và file lập trình thường bị phân mảnh qua nhiều trang web online có giới hạn dung lượng, trả phí và rủi ro rò rỉ dữ liệu.",
       },
       solution: {
-        en: "Built a Python-based interactive visualizer with Streamlit enabling researchers to upload anonymized radiographs, normalize contrast, and review prototype model predictions.",
-        vi: "Xây dựng ứng dụng Python với Streamlit cho phép tải lên ảnh chụp X-quang, chuẩn hóa tương phản và hiển thị trực quan dự đoán thử nghiệm của mô hình.",
+        en: "Built a unified Electron + React 19 desktop workspace backed by a persistent Python worker pool and embedded FFmpeg binary, ensuring instant subsequent executions, non-destructive outputs, and Windows DPAPI encryption for optional cloud APIs.",
+        vi: "Xây dựng workspace Electron + React 19 hợp nhất cùng Python worker pool thường trực và FFmpeg tích hợp, cho phản hồi tức thì, không bao giờ ghi đè tệp gốc và mã hóa API Key qua Windows DPAPI.",
       },
       architecture: {
-        en: "Python image processing pipeline paired with Streamlit interactive frontend. Handles DICOM/PNG ingestion, histogram equalization, tensor transformations, and model forward-pass rendering.",
-        vi: "Quy trình xử lý ảnh bằng Python kết hợp giao diện Streamlit. Hỗ trợ chuẩn hóa ảnh, biến đổi ma trận điểm ảnh và đưa qua mô hình đánh giá kết quả.",
+        en: "Electron 41 main process coordinates Vite/React 19 UI, safeStorage (DPAPI), and an IPC task queue dispatching parallel workloads to a persistent Python worker pool (Pillow, OpenCV, PyMuPDF, rembg, faster-whisper) alongside FFmpeg/FFprobe with Command Injection & Zip-Slip guards.",
+        vi: "Tiến trình Electron 41 kết nối giao diện Vite/React 19, safeStorage (DPAPI) và hàng đợi IPC điều phối song song sang Python worker pool thường trực (Pillow, OpenCV, PyMuPDF, rembg, faster-whisper) cùng FFmpeg/FFprobe với cơ chế chống Command Injection & Zip-Slip.",
       },
       challenges: {
-        en: "Standardizing heterogeneous radiological scan exposures and image resolutions for stable pipeline input.",
-        vi: "Chuẩn hóa độ phân giải và độ tương phản không đồng nhất của ảnh chụp X-quang để đảm bảo đầu vào ổn định.",
+        en: "Eliminating cold-start Python process latency across 14 parallel batch operations while supporting real-time task cancellation and taskbar progress.",
+        vi: "Triệt tiêu độ trễ khởi động lại Python trên 14 thao tác hàng loạt song song, đồng thời hỗ trợ hủy tác vụ tức thì và tiến trình trên taskbar.",
       },
       limitations: {
-        en: "Strictly an academic prototype for study purposes; not certified or intended for clinical diagnostics.",
-        vi: "Dự án mang tính chất học thuật/nghiên cứu; không phải công cụ chẩn đoán y tế lâm sàng.",
+        en: "Currently packaged and tuned for Windows 10/11 64-bit; macOS and Linux builds are not targeted yet.",
+        vi: "Hiện tại đóng gói và tối ưu cho Windows 10/11 64-bit; chưa phát hành bản đóng gói cho macOS/Linux.",
       },
       highlights: [
         {
-          en: "Interactive Streamlit web GUI for rapid visual experimentation.",
-          vi: "Giao diện web trực quan Streamlit phục vụ thử nghiệm và demo thuật toán nhanh chóng.",
+          en: "50+ local utilities across AI Image Studio, PDF Organizer, FFmpeg Video/Audio, Whisper Offline & DevTools.",
+          vi: "50+ công cụ cục bộ: Image Studio AI, Sắp xếp PDF kéo thả, Video/Audio FFmpeg, Whisper Offline & DevTools.",
         },
         {
-          en: "Preprocessing pipeline with contrast normalization and artifact reduction.",
-          vi: "Quy trình tiền xử lý ảnh cân bằng độ tương phản và lọc nhiễu ảnh.",
+          en: "Persistent Python worker pool with 14 parallel batch operations, smart file drop & .hpxflow.json workflows.",
+          vi: "Python worker pool thường trực, xử lý hàng loạt 14 thao tác, thả tệp thông minh & quy trình .hpxflow.json.",
         },
         {
-          en: "Clear ethical positioning as an academic research tool.",
-          vi: "Định vị minh bạch là dự án học thuật phục vụ học tập và nghiên cứu.",
+          en: "Zero-telemetry local privacy with optional encrypted cloud engines via Electron safeStorage (DPAPI).",
+          vi: "Bảo mật 100% cục bộ không telemetry, tùy chọn API Cloud mã hóa an toàn qua Electron safeStorage (DPAPI).",
         },
       ],
-      screenMockupType: "xray",
+      screenMockupType: "hpxlabs",
     },
   ],
 

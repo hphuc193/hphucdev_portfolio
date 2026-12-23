@@ -150,11 +150,11 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
     },
     artworkType: "spatial-orbits",
   },
-  "xray-ai-prediction": {
+  "hpx-labs": {
     volumeRoman: "VOLUME V",
     discipline: {
-      en: "COMPUTER VISION & IMAGING",
-      vi: "THỊ GIÁC MÁY TÍNH & XỬ LÝ ẢNH",
+      en: "LOCAL-FIRST DESKTOP SUITE",
+      vi: "ỨNG DỤNG DESKTOP · AI CỤC BỘ",
     },
     paletteLabel: "VERMILION · IVORY · SLATE",
     stageBgLight: "#f1f4f7",
@@ -166,19 +166,18 @@ const EDITION_STYLES: Record<string, BookEditionStyle> = {
     foilColor: "#fff4f0",
     foilSecondary: "#1e293b",
     ribbonColor: "#f8fafc",
-    // No -nbg image available for X-Ray AI Prediction -> preserves geometric radiograph cover
-    coverImage: undefined,
+    coverImage: "/images/projects/hpx-labs.png",
     bindingDesc: {
       en: "Vermilion cloth · ivory & slate foil",
       vi: "Vải đỏ son · ép kim ngà & xám đá",
     },
     formatDesc: {
-      en: "Python CV · Streamlit Research",
-      vi: "Python CV · Giao diện Streamlit",
+      en: "Electron 41 + React 19 · Python Pool",
+      vi: "Electron 41 + React 19 · Python Pool",
     },
     motifTitle: {
-      en: "Diagnostic aperture & concentric scans",
-      vi: "Vòng quét đồng tâm & chuẩn hóa X-quang",
+      en: "50+ offline utilities & workflow builder",
+      vi: "50+ công cụ cục bộ & quy trình tự động",
     },
     artworkType: "radiograph",
   },

@@ -6,9 +6,8 @@ import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 
 /* ============================================================================
    CLOTHBOUND BOOK COVER ARTWORK
-   - Uses transparent cutout project UI mockups (*-nbg.png) with subtle
-     editorial crosshairs when available (matching reference photo).
-   - Preserves geometric radiograph vector cover for X-Ray AI Prediction.
+   - Uses transparent cutout project UI mockups (*-nbg.png / hpx-labs.png)
+     with subtle editorial crosshairs.
    ============================================================================ */
 export function BookCoverArtwork({
   entry,
@@ -39,15 +38,15 @@ export function BookCoverArtwork({
       />
 
       {/* Top Edition Header */}
-      <div className="relative z-10 flex items-center justify-between pl-2">
+      <div className="relative z-10 flex items-center justify-between gap-2 pl-2">
         <span
-          className="font-mono text-[6.5px] sm:text-[8.5px] tracking-[0.2em] uppercase opacity-80"
+          className="font-mono text-[6.5px] sm:text-[8px] tracking-[0.16em] uppercase opacity-80 whitespace-nowrap"
           style={{ color: edition.foilColor }}
         >
           WORKING VOLUMES · {volNum}
         </span>
         <span
-          className="font-mono text-[6.5px] sm:text-[8px] tracking-[0.14em] opacity-70"
+          className="font-mono text-[6.5px] sm:text-[8px] tracking-[0.12em] opacity-70 whitespace-nowrap"
           style={{ color: edition.foilColor }}
         >
           {startDate}
@@ -155,6 +154,32 @@ function PlateArchitectureSvg({ projectId }: { projectId: string }) {
         <rect x="122" y="164" width="84" height="32" rx="6" stroke={accent} strokeWidth="1.3" />
         <text x="164" y="183" textAnchor="middle" fill={accent} fontSize="8" fontFamily="monospace">
           PYTHON ML
+        </text>
+      </svg>
+    );
+  }
+
+  if (projectId === "hpx-labs") {
+    return (
+      <svg viewBox="0 0 220 220" className="w-full max-w-[185px] mx-auto" fill="none">
+        <rect x="20" y="24" width="180" height="32" rx="6" stroke={stroke} strokeWidth="1.2" />
+        <text x="110" y="44" textAnchor="middle" fill={stroke} fontSize="8.5" fontFamily="monospace">
+          ELECTRON 41 · REACT 19
+        </text>
+        <line x1="110" y1="56" x2="110" y2="82" stroke={accent} strokeWidth="1.4" strokeDasharray="3 2" />
+        <ellipse cx="110" cy="110" rx="68" ry="26" stroke={stroke} strokeWidth="1.3" />
+        <text x="110" y="113" textAnchor="middle" fill={stroke} fontSize="8.5" fontFamily="monospace">
+          IPC QUEUE · DPAPI
+        </text>
+        <line x1="70" y1="133" x2="54" y2="162" stroke={accent} strokeWidth="1.2" />
+        <line x1="150" y1="133" x2="166" y2="162" stroke={accent} strokeWidth="1.2" />
+        <rect x="14" y="164" width="84" height="32" rx="6" stroke={stroke} strokeWidth="1.2" />
+        <text x="56" y="183" textAnchor="middle" fill={stroke} fontSize="8" fontFamily="monospace">
+          PYTHON POOL
+        </text>
+        <rect x="122" y="164" width="84" height="32" rx="6" stroke={accent} strokeWidth="1.3" />
+        <text x="164" y="183" textAnchor="middle" fill={accent} fontSize="8" fontFamily="monospace">
+          FFMPEG · AI
         </text>
       </svg>
     );
@@ -399,18 +424,33 @@ export function InteractiveOpenBook3D({
                 <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
               </button>
 
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 text-[8.5px] sm:text-[10px] font-mono font-bold text-sky-700 hover:underline"
-                >
-                  <span>GitHub</span>
-                  <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                </a>
-              )}
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 text-[8.5px] sm:text-[10px] font-mono font-bold text-[#2563EB] hover:underline"
+                  >
+                    <span>{isVi ? "Cài Đặt Desktop" : "Desktop Setup"}</span>
+                    <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                  </a>
+                )}
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 text-[8.5px] sm:text-[10px] font-mono font-bold text-sky-700 hover:underline"
+                  >
+                    <span>GitHub</span>
+                    <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
 

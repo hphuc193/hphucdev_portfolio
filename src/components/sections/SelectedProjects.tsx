@@ -469,21 +469,37 @@ export function SelectedProjects() {
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
 
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline ${textSecondary}`}
-                    >
-                      <IconGithub className="w-4 h-4" />
-                      <span>GitHub</span>
-                    </a>
-                  ) : (
-                    <span className={`font-mono text-[10px] uppercase tracking-wider ${textMuted}`}>
-                      {project.isComingSoon ? (isVi ? "Sắp ra mắt" : "Coming Soon") : "Research Prototype"}
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-3.5">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0284C7] hover:bg-[#2563EB] text-white text-xs font-mono font-bold transition-colors shadow-sm"
+                      >
+                        <span>{isVi ? "Tải & Cài Đặt App" : "Desktop Install Page"}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline ${textSecondary}`}
+                      >
+                        <IconGithub className="w-4 h-4" />
+                        <span>GitHub</span>
+                      </a>
+                    ) : (
+                      !project.demoUrl && (
+                        <span className={`font-mono text-[10px] uppercase tracking-wider ${textMuted}`}>
+                          {project.isComingSoon ? (isVi ? "Sắp ra mắt" : "Coming Soon") : "Research Prototype"}
+                        </span>
+                      )
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>

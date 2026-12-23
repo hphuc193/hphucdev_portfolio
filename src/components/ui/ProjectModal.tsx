@@ -126,9 +126,13 @@ export function ProjectModal({ project, onClose }: ModalProps) {
           {project.image && (
             <div className="relative w-full h-56 sm:h-72 md:h-88 rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-black/60 group">
               <img
-                src={`${project.image}?v=20261012c`}
+                src={`${project.image}?v=20261223a`}
                 alt={project.title}
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
+                  project.image.endsWith(".png")
+                    ? "object-contain p-4 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
+                    : "object-cover object-top"
+                }`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
@@ -159,7 +163,19 @@ export function ProjectModal({ project, onClose }: ModalProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#2563EB] text-xs font-bold text-white flex items-center gap-2 transition-all shadow-md"
+                >
+                  <span>{locale === "vi" ? "Trang Cài Đặt Desktop" : "Desktop Install Page"}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+
               {project.githubUrl ? (
                 <a
                   href={project.githubUrl}
@@ -172,13 +188,15 @@ export function ProjectModal({ project, onClose }: ModalProps) {
                   <ExternalLink className="w-3 h-3 text-[var(--text-tertiary)]" />
                 </a>
               ) : (
-                <span className="px-4 py-2 rounded-full border border-[var(--border-color)] text-xs font-mono text-[var(--text-tertiary)]">
-                  {project.isComingSoon
-                    ? locale === "vi"
-                      ? "Mã nguồn sắp công bố"
-                      : "Repository Coming Soon"
-                    : "Private Codebase"}
-                </span>
+                !project.demoUrl && (
+                  <span className="px-4 py-2 rounded-full border border-[var(--border-color)] text-xs font-mono text-[var(--text-tertiary)]">
+                    {project.isComingSoon
+                      ? locale === "vi"
+                        ? "Mã nguồn sắp công bố"
+                        : "Repository Coming Soon"
+                      : "Private Codebase"}
+                  </span>
+                )
               )}
             </div>
           </div>
